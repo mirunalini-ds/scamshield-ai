@@ -79,10 +79,6 @@ st.markdown(
         padding: 10px 16px;
         box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
     }
-    .stButton>button:hover {
-        background: linear-gradient(90deg, #0369a1, #1d4ed8);
-        box-shadow: 0 6px 20px rgba(56, 189, 248, 0.55);
-    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -140,7 +136,7 @@ with st.sidebar:
     st.divider()
     st.subheader("⚡ 8 Real-World Test Scenarios")
     preset = st.selectbox("Select Scenario Dataset:", list(PRESET_TEXTS.keys()))
-    st.info("💡 Try both high-risk scams and the **Legitimate Bank Alert** control test to verify zero false positives.")
+    st.info("💡 Try both high-risk scams and the Legitimate Bank Alert control test.")
 
 col1, col2 = st.columns([1.05, 1.15])
 
@@ -214,4 +210,157 @@ if scan_btn:
                 contents = [prompt]
                 if suspect_text.strip():
                     contents.append(f"SUSPICIOUS TEXT:\n{suspect_text}")
-                if uploaded_img is not None:
+ if uploaded_img is not None:
+                    img = Image.open(uploaded_img)
+                    contents.append(img)
+
+                response = client.models.generate_content(
+                    model="gemini-3.5-flash-lite",
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        temperature=0.2,
+                    ),
+                )
+
+                result = json.loads(response.text)
+
+                with col2:
+                    st.subheader("📊 Forensic Verdict & Deep Analysis")
+                    verdict = result.get("verdict", "SUSPICIOUS")
+                    conf = result.get("confidence_score", 85)
+                    scam_type = result.get("scam_type", "Unknown Threat")
+
+                    css_class = (
+                        "verdict-critical"
+                        if "CRITICAL" in verdict.upper()
+                        else "verdict-safe"
+                        if "SAFE" in verdict.upper()
+                        else "verdict-suspicious"
+                    )
+
+                    st.markdown(
+                        f"""
+                        <div class="{css_class}">
+                            <h3>{verdict} — {conf}% Confidence</h3>
+                            <p><strong>Attack Vector:</strong> {scam_type}</p>
+                            <p>{result.get("forensic_summary", "")}</p>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+
+                    chart_tab1, chart_tab2 = st.tabs(
+                        ["🧠 Psychological Radar", "📈 Threat Impact Breakdown"]
+                    )
+
+                    with chart_tab1:
+                        scores = result.get("psychology_scores", {})
+                        categories = [
+                            "Urgency",
+                            "Fear & Intimidation",
+                            "Authority",
+                            "Greed / Bait",
+                            "Secrecy",
+                        ]
+                        values = [
+                            scores.get("Urgency", 0),
+                            scores.get("Fear_Intimidation", 0),
+                            scores.get("Authority_Impersonation", 0),
+                            scores.get("Greed_Reward_Bait", 0),
+                            scores.get("Secrecy_Isolation", 0),
+                        ]
+
+                        fig_radar = go.Figure(
+                            data=go.Scatterpolar(
+                                r=values + [values[0]],
+                                theta=categories + [categories[0]],
+                                fill="toself",
+                                line=dict(color="#38bdf8", width=2.5),
+                                fillcolor="rgba(56, 189, 248, 0.28)",
+                            )
+                        )
+                        fig_radar.update_layout(
+                            polar=dict(
+                                bgcolor="rgba(15, 23, 42, 0.6)",
+                                radialaxis=dict(visible=True, range=[0, 100], color="#94a3b8"),
+                                angularaxis=dict(color="#e2e8f0"),
+                            ),
+                            showlegend=False,
+                            height=300,
+                            margin=dict(l=40, r=40, t=25, b=25),
+                            paper_bgcolor="rgba(0,0,0,0)",
+                            font=dict(color="#e2e8f0"),
+                        )
+                        st.plotly_chart(fig_radar, use_container_width=True)
+
+                    with chart_tab2:
+                        r_dims = result.get("risk_dimensions", {})
+                        bar_labels = [
+                            "Financial Loss",
+                            "Identity / Data Theft",
+                            "Psychological Coercion",
+                            "Technical Deception",
+                        ]
+                        bar_vals = [
+                            r_dims.get("Financial_Loss_Risk", 0),
+                            r_dims.get("Identity_Data_Theft", 0),
+                            r_dims.get("Psychological_Coercion", 0),
+                            r_dims.get("Technical_Deception", 0),
+                        ]
+                        bar_colors = ["#ef4444", "#f97316", "#eab308", "#38bdf8"]
+
+                        fig_bar = go.Figure(
+                            data=[
+                                go.Bar(
+                                    x=bar_vals,
+                                    y=bar_labels,
+                                    orientation="h",
+                                    marker_color=bar_colors,
+                                    text=[f"{v}%" for v in bar_vals],
+                                    textposition="auto",
+                                )
+                            ]
+                        )
+                        fig_bar.update_layout(
+                            xaxis=dict(range=[0, 100], title="Severity Score (0-100)", color="#94a3b8"),
+                            yaxis=dict(autorange="reversed", color="#e2e8f0"),
+                            height=300,
+                            margin=dict(l=20, r=20, t=25, b=25),
+                            paper_bgcolor="rgba(0,0,0,0)",
+                            plot_bgcolor="rgba(15, 23, 42, 0.6)",
+                            font=dict(color="#e2e8f0"),
+                        )
+                        st.plotly_chart(fig_bar, use_container_width=True)
+
+                st.divider()
+                c1, c2 = st.columns(2)
+
+                with c1:
+                    st.subheader("🚩 Forensic Red Flags")
+                    flags_list = "".join([f"<li>{f}</li>" for f in result.get("red_flags", [])])
+                    st.markdown(f'<div class="glass-card"><ul>{flags_list}</ul></div>', unsafe_allow_html=True)
+
+                with c2:
+                    st.subheader("🛡️ Actionable Defense & Solution Protocol")
+                    sol_list = "".join([f"<li>{s}</li>" for s in result.get("solution_steps", [])])
+                    st.markdown(f'<div class="glass-card"><ol>{sol_list}</ol></div>', unsafe_allow_html=True)
+
+                c3, c4 = st.columns(2)
+
+                with c3:
+                    st.subheader("🍯 AI Honeypot Counter-Reply")
+                    st.markdown(
+                        f'<div class="glass-card"><strong>Safe Stalling Reply:</strong><br><br>{result.get("honeypot_reply", "")}</div>',
+                        unsafe_allow_html=True,
+                    )
+
+                with c4:
+                    st.subheader(f"👨‍👩‍👧 Family Protection Card ({target_lang})")
+                    st.markdown(
+                        f'<div class="glass-card"><strong>Share on WhatsApp:</strong><br><br>{result.get("family_alert_card", "")}</div>',
+                        unsafe_allow_html=True,
+                    )
+
+            except Exception as e:
+                st.error(f"Forensic scan error: {e}")
