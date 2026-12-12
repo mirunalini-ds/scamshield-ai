@@ -18,51 +18,55 @@ st.markdown(
     .stApp {
         background-color: #050811;
         background-image: 
-            radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
-            radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
-            linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
+            radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.14) 0%, transparent 40%),
+            linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
         background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
         color: #e2e8f0;
     }
     section[data-testid="stSidebar"] {
-        background-color: rgba(11, 17, 32, 0.92);
-        border-right: 1px solid rgba(56, 189, 248, 0.2);
+        background-color: rgba(11, 17, 32, 0.94);
+        border-right: 1px solid rgba(56, 189, 248, 0.22);
     }
     .glass-card {
-        background: rgba(15, 23, 42, 0.75);
+        background: rgba(15, 23, 42, 0.78);
         backdrop-filter: blur(12px);
-        border: 1px solid rgba(56, 189, 248, 0.22);
+        border: 1px solid rgba(56, 189, 248, 0.25);
         border-radius: 12px;
         padding: 18px;
         margin-bottom: 12px;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         word-wrap: break-word;
         white-space: pre-wrap;
+        line-height: 1.55;
     }
     .verdict-critical {
-        background: linear-gradient(135deg, rgba(69, 10, 10, 0.9), rgba(127, 29, 29, 0.65));
+        background: linear-gradient(135deg, rgba(69, 10, 10, 0.92), rgba(127, 29, 29, 0.7));
         border-left: 6px solid #ef4444;
-        border-top: 1px solid rgba(239, 68, 68, 0.35);
+        border-top: 1px solid rgba(239, 68, 68, 0.4);
         padding: 18px;
         border-radius: 12px;
-        box-shadow: 0 0 25px rgba(239, 68, 68, 0.2);
+        box-shadow: 0 0 25px rgba(239, 68, 68, 0.22);
+        margin-bottom: 14px;
     }
     .verdict-suspicious {
-        background: linear-gradient(135deg, rgba(69, 26, 3, 0.9), rgba(120, 53, 15, 0.65));
+        background: linear-gradient(135deg, rgba(69, 26, 3, 0.92), rgba(120, 53, 15, 0.7));
         border-left: 6px solid #f59e0b;
-        border-top: 1px solid rgba(245, 158, 11, 0.35);
+        border-top: 1px solid rgba(245, 158, 11, 0.4);
         padding: 18px;
         border-radius: 12px;
-        box-shadow: 0 0 25px rgba(245, 158, 11, 0.2);
+        box-shadow: 0 0 25px rgba(245, 158, 11, 0.22);
+        margin-bottom: 14px;
     }
     .verdict-safe {
-        background: linear-gradient(135deg, rgba(5, 46, 22, 0.9), rgba(20, 83, 45, 0.65));
+        background: linear-gradient(135deg, rgba(5, 46, 22, 0.92), rgba(20, 83, 45, 0.7));
         border-left: 6px solid #22c55e;
-        border-top: 1px solid rgba(34, 197, 94, 0.35);
+        border-top: 1px solid rgba(34, 197, 94, 0.4);
         padding: 18px;
         border-radius: 12px;
-        box-shadow: 0 0 25px rgba(34, 197, 94, 0.2);
+        box-shadow: 0 0 25px rgba(34, 197, 94, 0.22);
+        margin-bottom: 14px;
     }
     .stButton>button {
         width: 100%;
@@ -136,7 +140,7 @@ with st.sidebar:
     st.divider()
     st.subheader("⚡ 8 Real-World Test Scenarios")
     preset = st.selectbox("Select Scenario Dataset:", list(PRESET_TEXTS.keys()))
-    st.info("💡 Tip: Try both high-risk scams and the **Legitimate Bank Alert** control test to see zero false positives.")
+    st.info("💡 Try both high-risk scams and the **Legitimate Bank Alert** control test to verify zero false positives.")
 
 col1, col2 = st.columns([1.05, 1.15])
 
@@ -211,6 +215,3 @@ if scan_btn:
                 if suspect_text.strip():
                     contents.append(f"SUSPICIOUS TEXT:\n{suspect_text}")
                 if uploaded_img is not None:
-                    img = Image.open(uploaded_img)
-                    contents.append(img)
-
