@@ -4,7 +4,7 @@
 
 Instead of basic spam filtering, ScamShield AI inspects suspicious SMS/WhatsApp messages, call transcripts, and payment/phishing screenshots to expose *how* scammers psychologically manipulate victims—and provides an immediate, real-world recovery playbook to protect families before money or credentials are lost.
 
-🔗 **Live Application:** [scamshield-ai.streamlit.app](https://streamlit.app)
+🔗 **Live Application:** [scamshield-ai.streamlit.app](https://scamshield-ai-7cbnrt5zfn9unhpmme2blx.streamlit.app/)
 
 ---
 
