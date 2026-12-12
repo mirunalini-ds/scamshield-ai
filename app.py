@@ -1,201 +1,221 @@
+import json
+import os
+from PIL import Image
+import plotly.graph_objects as go
 import streamlit as st
 from google import genai
 from google.genai import types
-from PIL import Image
-import plotly.graph_objects as go
-import json
-import os
-import tempfile
 
-st.set_page_config(page_title="ScamShield AI | Cyber Forensics", page_icon="🛡️", layout="wide")
+st.set_page_config(
+    page_title="ScamShield AI | Autonomous Fraud Defence",
+    page_icon="🛡️",
+    layout="wide",
+)
 
-st.markdown("""
-<style>
-    .stApp {
-        background-color: #070b14;
-        color: #e2e8f0;
-    }
-    .metric-card {
-        background: linear-gradient(135deg, #162032 0%, #0b1120 100%);
-        border: 1px solid #2a3b55;
-        border-radius: 12px;
-        padding: 18px;
-        text-align: center;
-        box-shadow: 0 4px 20px rgba(0, 212, 255, 0.08);
-    }
-    .risk-high { border-left: 6px solid #ef4444; box-shadow: 0 4px 20px rgba(239, 68, 68, 0.2); }
-    .risk-med { border-left: 6px solid #f59e0b; box-shadow: 0 4px 20px rgba(245, 158, 11, 0.2); }
-    .risk-low { border-left: 6px solid #10b981; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.2); }
-    .chat-scammer {
-        background-color: #2a1215;
-        border-left: 4px solid #ef4444;
-        padding: 10px 14px;
-        border-radius: 8px;
-        margin-bottom: 8px;
-    }
-    .chat-ai {
-        background-color: #0f2942;
-        border-left: 4px solid #38bdf8;
-        padding: 10px 14px;
-        border-radius: 8px;
-        margin-bottom: 8px;
-    }
-    h1, h2, h3 { color: #38bdf8 !important; }
-</style>
-""", unsafe_allow_html=True)
+st.markdown(
+    """
+    <style>
+    .main {background-color: #0b0f19; color: #e2e8f0;}
+    .stButton>button {width: 100%; border-radius: 8px; font-weight: 600;}
+    .verdict-critical {background-color: #450a0a; border-left: 6px solid #ef4444; padding: 16px; border-radius: 8px;}
+    .verdict-suspicious {background-color: #451a03; border-left: 6px solid #f59e0b; padding: 16px; border-radius: 8px;}
+    .verdict-safe {background-color: #052e16; border-left: 6px solid #22c55e; padding: 16px; border-radius: 8px;}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
-st.title("🛡️ ScamShield AI: Autonomous Fraud Defense")
-st.markdown("**Text, Screenshot & Voice-Call Forensics • Psychological Radar • AI Honeypot Simulator**")
+st.title("🛡️ ScamShield AI: Autonomous Fraud Defence")
+st.caption("Multi-Modal Cyber Forensics • Psychological Manipulation Radar • AI Honeypot Simulator")
+
+api_key = st.secrets.get("GEMINI_API_KEY", os.environ.get("GEMINI_API_KEY", ""))
 
 with st.sidebar:
-    st.header("⚡ SOC Command Center")
-    api_key = st.text_input("Gemini API Key", type="password", value=os.getenv("GEMINI_API_KEY", ""))
-    st.markdown("---")
-    st.subheader("🌐 Family Alert Language")
-    alert_lang = st.selectbox("Translate warning card into:", ["English", "Tamil (தமிழ்)", "Hindi (हिंदी)"])
-    st.markdown("---")
-    enable_honeypot = st.checkbox("🕵️‍♂️ Generate AI Scam-Bait Simulation", value=True)
-    st.markdown("---")
-    st.info("🔒 **Zero-Retention Privacy:** Text, screenshots, and voice notes are analyzed in memory and never stored.")
-
-tab1, tab2, tab3 = st.tabs([
-    "📩 SMS / WhatsApp / Link",
-    "📸 Screenshot & QR Forensics",
-    "🎙️ Voice Note & 'Digital Arrest' Call"
-])
-
-user_text = ""
-uploaded_image = None
-uploaded_audio = None
-
-with tab1:
-    samples = {
-        "Select a real-world scam test case...": "",
-        "🚨 Fake 'Digital Arrest' Police Threat": "CBI CYBER CELL NOTICE: An illegal parcel with 5 passports and MDMA drugs linked to your Aadhaar was seized at Mumbai Airport. Join Skype video call immediately or face arrest in 2 hours.",
-        "💸 UPI Cashback / QR Trap": "Congrats! You won ₹12,500 PhonePe Cashback! Click link & enter your 4/6-digit UPI PIN to deposit into your bank account now: bit.ly/claim-upi",
-        "🏦 Fake Bank KYC Suspension": "URGENT: Your SBI YONO account will be blocked today due to incomplete PAN KYC. Update immediately at http://sbi-kyc-verify.in.",
-        "✅ Legitimate Bank Alert": "Alert: Rs 450.00 debited from A/c XX9102 on 12-12-26 to Zomato via UPI Ref 634910284. Not you? Call 18002586161."
-    }
-    choice = st.selectbox("Load test scenario:", list(samples.keys()))
-    user_text = st.text_area("Paste suspicious text, link, or threat:", value=samples[choice], height=115)
-
-with tab2:
-    st.write("Upload a screenshot of a **fake UPI payment receipt, WhatsApp chat, or malicious QR code**.")
-    uploaded_file = st.file_uploader("Upload Image (PNG, JPG, JPEG)", type=["png", "jpg", "jpeg"])
-    if uploaded_file:
-        uploaded_image = Image.open(uploaded_file)
-        st.image(uploaded_image, caption="Visual Evidence Loaded", width=300)
-
-with tab3:
-    st.write("Upload a suspicious **WhatsApp voice note or recorded scam call** (MP3, WAV, OGG, M4A).")
-    audio_file = st.file_uploader("Upload Audio Evidence", type=["mp3", "wav", "ogg", "m4a"])
-    if audio_file:
-        st.audio(audio_file)
-        uploaded_audio = audio_file
-
-if st.button("🚀 INITIATE FULL FORENSIC SCAN", type="primary", use_container_width=True):
+    st.header("⚙️ Forensic Engine")
     if not api_key:
-        st.error("⚠️ Enter your Gemini API Key in the left sidebar first!")
-    elif not user_text.strip() and uploaded_image is None and uploaded_audio is None:
-        st.warning("⚠️ Provide text, a screenshot, or an audio clip to analyze.")
+        api_key = st.text_input("Enter Gemini API Key", type="password")
     else:
-        with st.spinner("Running Multi-Modal Forensics, Psychological Profiling & Honeypot Simulation..."):
+        st.success("Gemini API Key Loaded ✅")
+
+    st.divider()
+    st.subheader("⚡ 1-Click Test Scenarios")
+    preset = st.selectbox(
+        "Load Sample Threat:",
+        [
+            "Custom Input",
+            "Fake 'Digital Arrest' Police Threat",
+            "Fake UPI Refund / QR Scam",
+            "Legitimate Bank Alert (Control Test)",
+        ],
+    )
+
+PRESET_TEXTS = {
+    "Custom Input": "",
+    "Fake 'Digital Arrest' Police Threat": (
+        "URGENT NOTICE: From Mumbai Cyber Crime Branch. An illegal parcel containing fake passports and "
+        "drugs booked under your Aadhaar number has been intercepted at customs. An arrest warrant is active. "
+        "Stay on Skype video call immediately and do NOT inform family members or your bank accounts will be frozen."
+    ),
+    "Fake UPI Refund / QR Scam": (
+        "Congratulations! Your electricity bill cashback of ₹4,850 is approved. Click the link or scan the attached "
+        "QR code and enter your UPI PIN within 10 minutes to credit the amount directly to your account."
+    ),
+    "Legitimate Bank Alert (Control Test)": (
+        "Dear Customer, Rs. 1,250.00 has been debited from A/c XX4821 on 12-12-26 via UPI. "
+        "If not done by you, call 1800-258-6161 immediately to block your card. Never share OTP/PIN with anyone."
+    ),
+}
+
+col1, col2 = st.columns([1.1, 1])
+
+with col1:
+    st.subheader("🔍 Submit Evidence for Forensic Scan")
+    suspect_text = st.text_area(
+        "Paste Suspicious SMS, WhatsApp Message, Email, or Call Transcript:",
+        value=PRESET_TEXTS[preset],
+        height=170,
+        placeholder="Paste suspicious text here...",
+    )
+    uploaded_img = st.file_uploader(
+        "Upload Screenshot (Fake UPI Receipt, Phishing Page, Threat Notice):",
+        type=["png", "jpg", "jpeg"],
+    )
+    target_lang = st.selectbox(
+        "Family Protection Card Language:",
+        ["English", "Tamil", "Hindi", "Spanish", "French"],
+    )
+    scan_btn = st.button("🚀 Run Autonomous Forensic Scan", type="primary")
+
+if scan_btn:
+    if not api_key:
+        st.error("Please add your GEMINI_API_KEY in Streamlit Secrets or the sidebar.")
+    elif not suspect_text.strip() and uploaded_img is None:
+        st.warning("Please enter suspicious text or upload an image first.")
+    else:
+        with st.spinner("Analyzing social engineering patterns & visual artifacts..."):
             try:
                 client = genai.Client(api_key=api_key)
 
-                system_prompt = f"""
-                You are an elite cyber-forensics, behavioral psychology, and digital fraud defense AI.
-                Analyze the provided evidence (text, screenshot image, and/or voice recording) for scams (UPI fraud, Digital Arrest extortion, fake receipts, QR traps, phishing, voice impersonation).
+                prompt = f"""
+                You are an elite cyber-forensics and behavioral psychology AI analyst.
+                Analyze the provided text and/or image for fraud, phishing, social engineering, or visual forgery.
+                Weigh actual dangerous action requests (asking for OTP, UPI PIN, screen sharing, secrecy, urgent money transfer)
+                much higher than mere urgent tone in legitimate bank alerts.
 
-                Return ONLY a valid JSON object with NO markdown formatting and this exact schema:
+                Return ONLY valid JSON with this exact schema:
                 {{
-                    "risk_level": "HIGH RISK" or "MEDIUM RISK" or "LOW RISK",
-                    "risk_score": <integer 0 to 100>,
-                    "scam_category": "<e.g., Digital Arrest Extortion, UPI Collect Trap, Fake Receipt, Legitimate Alert>",
-                    "triggers": {{
-                        "Urgency": <0-100>,
-                        "Greed_Reward": <0-100>,
-                        "Fear_Authority": <0-100>,
-                        "Fake_Trust": <0-100>,
-                        "Secrecy_Isolation": <0-100>
-                    }},
-                    "forensic_findings": [
-                        "<Specific technical, visual, or audio red flag 1>",
-                        "<Specific technical, visual, or audio red flag 2>",
-                        "<Specific technical, visual, or audio red flag 3>"
-                    ],
-                    "action_steps": [
-                        "<Actionable safety step 1>",
-                        "<Actionable safety step 2>"
-                    ],
-                    "honeypot_simulation": [
-                        {{"sender": "AI Decoy", "message": "<Safe, slightly confused dummy reply designed to make the scammer reveal their fake link/UPI without giving real info>"}},
-                        {{"sender": "Predicted Scammer Reply", "message": "<How the scammer typically escalates and exposes their true fraud mechanism>"}},
-                        {{"sender": "Forensic Takeaway", "message": "<What this simulated exchange proves about the scammer's exact trap>"}}
-                    ],
-                    "family_alert": "<Short, reassuring WhatsApp warning card in {alert_lang} that a teen can forward to protect parents/grandparents from this exact scam>"
+                  "verdict": "CRITICAL THREAT" | "SUSPICIOUS" | "SAFE",
+                  "confidence_score": <integer 0-100>,
+                  "scam_type": "<short category>",
+                  "forensic_summary": "<2-3 clear sentences explaining the findings>",
+                  "red_flags": ["<flag 1>", "<flag 2>", "<flag 3>"],
+                  "psychology_scores": {{
+                    "Urgency": <integer 0-100>,
+                    "Fear_Intimidation": <integer 0-100>,
+                    "Authority_Impersonation": <integer 0-100>,
+                    "Greed_Reward_Bait": <integer 0-100>,
+                    "Secrecy_Isolation": <integer 0-100>
+                  }},
+                  "honeypot_reply": "<A safe, clever, non-identifying reply designed to stall the scammer and waste their time>",
+                  "family_alert_card": "<A clear, warm, jargon-free warning message in {target_lang} that the user can copy-paste to WhatsApp to protect parents or grandparents>"
                 }}
                 """
 
-                contents = [system_prompt]
-                if user_text.strip():
-                    contents.append(f"Text Evidence:\n{user_text}")
-                if uploaded_image is not None:
-                    contents.append("Visual Evidence (inspect fonts, alignment, UPI status, QR traps):")
-                    contents.append(uploaded_image)
-                if uploaded_audio is not None:
-                    with tempfile.NamedTemporaryFile(delete=False, suffix=f".{uploaded_audio.name.split('.')[-1]}") as tmp:
-                        tmp.write(uploaded_audio.getvalue())
-                        tmp_path = tmp.name
-                    uploaded_gemini_audio = client.files.upload(file=tmp_path)
-                    contents.append("Audio Evidence (inspect speaker tone, urgency, call-center background noise, impersonation):")
-                    contents.append(uploaded_gemini_audio)
+                contents = [prompt]
+                if suspect_text.strip():
+                    contents.append(f"SUSPICIOUS TEXT:\n{suspect_text}")
+                if uploaded_img is not None:
+                    img = Image.open(uploaded_img)
+                    contents.append(img)
 
                 response = client.models.generate_content(
                     model="gemini-2.5-flash",
                     contents=contents,
                     config=types.GenerateContentConfig(
-                        response_mime_type="application/json"
-                    )
+                        response_mime_type="application/json",
+                        temperature=0.2,
+                    ),
                 )
 
-                data = json.loads(response.text)
+                result = json.loads(response.text)
 
-                st.markdown("---")
-                col1, col2, col3 = st.columns(3)
-                risk = data["risk_level"]
-                css_class = "risk-high" if "HIGH" in risk else ("risk-med" if "MEDIUM" in risk else "risk-low")
-                emoji = "🔴" if "HIGH" in risk else ("🟡" if "MEDIUM" in risk else "🟢")
-
-                with col1:
-                    st.markdown(f'<div class="metric-card {css_class}"><h4>THREAT VERDICT</h4><h2>{emoji} {risk}</h2></div>', unsafe_allow_html=True)
                 with col2:
-                    st.markdown(f'<div class="metric-card"><h4>RISK INDEX</h4><h2>{data["risk_score"]}/100</h2></div>', unsafe_allow_html=True)
-                with col3:
-                    st.markdown(f'<div class="metric-card"><h4>ATTACK VECTOR</h4><h3>{data["scam_category"]}</h3></div>', unsafe_allow_html=True)
+                    st.subheader("📊 Forensic Verdict & Manipulation Radar")
+                    verdict = result.get("verdict", "SUSPICIOUS")
+                    conf = result.get("confidence_score", 85)
+                    scam_type = result.get("scam_type", "Unknown Threat")
 
-                st.markdown("<br>", unsafe_allow_html=True)
+                    css_class = (
+                        "verdict-critical"
+                        if "CRITICAL" in verdict.upper()
+                        else "verdict-safe"
+                        if "SAFE" in verdict.upper()
+                        else "verdict-suspicious"
+                    )
 
-                left_col, right_col = st.columns([1.2, 1])
+                    st.markdown(
+                        f"""
+                        <div class="{css_class}">
+                            <h3>{verdict} ({conf}% Confidence)</h3>
+                            <p><strong>Classification:</strong> {scam_type}</p>
+                            <p>{result.get("forensic_summary", "")}</p>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
 
-                with left_col:
-                    st.subheader("🔬 Multi-Modal Forensic Evidence")
-                    for item in data["forensic_findings"]:
-                        st.markdown(f"- {item}")
-
-                    st.subheader("🛡️ Defense Protocol")
-                    for step in data["action_steps"]:
-                        st.markdown(f"- {step}")
-
-                with right_col:
-                    st.subheader("🧠 Psychological Trigger Radar")
-                    triggers = data["triggers"]
-                    categories = ["Urgency", "Greed / Reward", "Fear / Authority", "Fake Trust", "Secrecy"]
+                    scores = result.get("psychology_scores", {})
+                    categories = [
+                        "Urgency",
+                        "Fear & Intimidation",
+                        "Authority Impersonation",
+                        "Greed / Reward Bait",
+                        "Secrecy & Isolation",
+                    ]
                     values = [
-                        triggers.get("Urgency", 0),
-                        triggers.get("Greed_Reward", 0),
-                        triggers.get("Fear_Authority", 0),
-                        triggers.get("Fake_Trust", 0),
-                        triggers.get("Secrecy_Isolation", 0)
+                        scores.get("Urgency", 0),
+                        scores.get("Fear_Intimidation", 0),
+                        scores.get("Authority_Impersonation", 0),
+                        scores.get("Greed_Reward_Bait", 0),
+                        scores.get("Secrecy_Isolation", 0),
                     ]
 
+                    fig = go.Figure(
+                        data=go.Scatterpolar(
+                            r=values + [values[0]],
+                            theta=categories + [categories[0]],
+                            fill="toself",
+                            line_color="#38bdf8",
+                            fillcolor="rgba(56, 189, 248, 0.3)",
+                        )
+                    )
+                    fig.update_layout(
+                        polar=dict(radialaxis=dict(visible=True, range=[0, 100])),
+                        showlegend=False,
+                        height=320,
+                        margin=dict(l=40, r=40, t=30, b=30),
+                        paper_bgcolor="rgba(0,0,0,0)",
+                        font=dict(color="#e2e8f0"),
+                    )
+                    st.plotly_chart(fig, use_container_width=True)
+
+                st.divider()
+                c1, c2, c3 = st.columns(3)
+
+                with c1:
+                    st.subheader("🚩 Detected Red Flags")
+                    for flag in result.get("red_flags", []):
+                        st.markdown(f"- {flag}")
+
+                with c2:
+                    st.subheader("🍯 AI Honeypot Counter-Reply")
+                    st.info("Safe stalling response to waste scammer time without sharing real info:")
+                    st.code(result.get("honeypot_reply", ""), language="text")
+
+                with c3:
+                    st.subheader(f"👨‍👩‍👧 Family Protection Card ({target_lang})")
+                    st.success("Copy & share on WhatsApp to protect loved ones:")
+                    st.code(result.get("family_alert_card", ""), language="text")
+
+            except Exception as e:
+                st.error(f"Forensic scan error: {e}")
