@@ -16,163 +16,176 @@ st.markdown(
     """
     <style>
     .stApp {
-        background-color: #050811;
+        background-color: #040711;
         background-image: 
-            radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
-            radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.14) 0%, transparent 40%),
+            radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 38%),
+            radial-gradient(circle at 88% 82%, rgba(139, 92, 246, 0.16) 0%, transparent 38%),
             linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
             linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-        background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
         color: #e2e8f0;
     }
     section[data-testid="stSidebar"] {
-        background-color: rgba(11, 17, 32, 0.94);
-        border-right: 1px solid rgba(56, 189, 248, 0.22);
+        background-color: rgba(10, 15, 29, 0.95);
+        border-right: 1px solid rgba(56, 189, 248, 0.25);
     }
     .glass-card {
-        background: rgba(15, 23, 42, 0.78);
+        background: rgba(15, 23, 42, 0.82);
         backdrop-filter: blur(12px);
         border: 1px solid rgba(56, 189, 248, 0.25);
         border-radius: 12px;
         padding: 18px;
-        margin-bottom: 12px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        margin-bottom: 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
         word-wrap: break-word;
         white-space: pre-wrap;
-        line-height: 1.55;
+        line-height: 1.6;
+    }
+    .solution-card {
+        background: rgba(6, 30, 48, 0.85);
+        border-left: 5px solid #38bdf8;
+        border-top: 1px solid rgba(56, 189, 248, 0.3);
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 14px;
+        line-height: 1.6;
     }
     .verdict-critical {
-        background: linear-gradient(135deg, rgba(69, 10, 10, 0.92), rgba(127, 29, 29, 0.7));
+        background: linear-gradient(135deg, rgba(69, 10, 10, 0.94), rgba(127, 29, 29, 0.72));
         border-left: 6px solid #ef4444;
-        border-top: 1px solid rgba(239, 68, 68, 0.4);
         padding: 18px;
         border-radius: 12px;
-        box-shadow: 0 0 25px rgba(239, 68, 68, 0.22);
+        box-shadow: 0 0 28px rgba(239, 68, 68, 0.25);
         margin-bottom: 14px;
     }
     .verdict-suspicious {
-        background: linear-gradient(135deg, rgba(69, 26, 3, 0.92), rgba(120, 53, 15, 0.7));
+        background: linear-gradient(135deg, rgba(69, 26, 3, 0.94), rgba(120, 53, 15, 0.72));
         border-left: 6px solid #f59e0b;
-        border-top: 1px solid rgba(245, 158, 11, 0.4);
         padding: 18px;
         border-radius: 12px;
-        box-shadow: 0 0 25px rgba(245, 158, 11, 0.22);
+        box-shadow: 0 0 28px rgba(245, 158, 11, 0.25);
         margin-bottom: 14px;
     }
     .verdict-safe {
-        background: linear-gradient(135deg, rgba(5, 46, 22, 0.92), rgba(20, 83, 45, 0.7));
+        background: linear-gradient(135deg, rgba(5, 46, 22, 0.94), rgba(20, 83, 45, 0.72));
         border-left: 6px solid #22c55e;
-        border-top: 1px solid rgba(34, 197, 94, 0.4);
         padding: 18px;
         border-radius: 12px;
-        box-shadow: 0 0 25px rgba(34, 197, 94, 0.22);
+        box-shadow: 0 0 28px rgba(34, 197, 94, 0.25);
         margin-bottom: 14px;
     }
     .stButton>button {
         width: 100%;
         border-radius: 10px;
         font-weight: 700;
-        letter-spacing: 0.4px;
-        background: linear-gradient(90deg, #0284c7, #2563eb);
+        background: linear-gradient(90deg, #0284c7, #4f46e5);
         color: white;
         border: none;
-        padding: 10px 16px;
-        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+        padding: 12px 18px;
+        box-shadow: 0 4px 18px rgba(79, 70, 229, 0.45);
     }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
-st.title("🛡️ ScamShield AI: Autonomous Fraud Defence")
-st.caption("Multi-Modal Cyber Forensics • Behavioral Threat Radar • Actionable Defense Protocol")
+st.title("🛡️ ScamShield AI: Autonomous Cyber-Forensics & Fraud Defence")
+st.caption("4-Engine Visual Telemetry • Kill-Chain Analysis • Real-World Incident Response Playbook")
 
 api_key = st.secrets.get("GEMINI_API_KEY", os.environ.get("GEMINI_API_KEY", ""))
 
 PRESET_TEXTS = {
     "Custom Input": "",
-    "🚨 Fake 'Digital Arrest' Police Threat": (
-        "URGENT NOTICE: From Mumbai Cyber Crime Branch. An illegal parcel containing fake passports and "
+    "🚨 1. Fake 'Digital Arrest' Police Extortion": (
+        "URGENT NOTICE: From Mumbai Cyber Crime Branch. An illegal parcel containing 5 fake passports and "
         "MDMA drugs booked under your Aadhaar number has been intercepted at customs. An arrest warrant is active. "
         "Stay on Skype video call immediately and do NOT inform family members or your bank accounts will be frozen."
     ),
-    "💸 Fake UPI Cashback / QR Collect Trap": (
+    "💸 2. UPI Cashback / QR Collect PIN Trap": (
         "Congratulations! Your electricity bill cashback of ₹4,850 is approved. Click the link or scan the attached "
         "QR code and enter your 4/6-digit UPI PIN within 10 minutes to credit the amount directly to your bank account."
     ),
-    "💼 Part-Time YouTube Like / Prepaid Task Scam": (
+    "💼 3. Part-Time YouTube Like / Prepaid Task Scam": (
         "HR Manager: Earn ₹3,000 to ₹8,000 daily working from home! Simply like 3 YouTube videos and send screenshots "
-        "on Telegram. Initial ₹150 bonus credited immediately. Join our VIP merchant task group to unlock higher payouts."
+        "on Telegram. Initial ₹150 bonus credited immediately. Deposit ₹2,000 in our VIP merchant task group to unlock ₹3,200 payout."
     ),
-    "📦 Fake FedEx / Customs Drug Parcel Scam": (
+    "📦 4. Fake FedEx / Narcotics Parcel Scam": (
         "FedEx Express Alert: Your international package to Taiwan (AWB #8849201) is held by Narcotics Control Bureau "
         "due to prohibited items. Press 1 immediately to speak with a verification officer or face legal prosecution."
     ),
-    "🏦 Fake Bank KYC Suspension Phishing": (
+    "🏦 5. Fake Bank PAN/KYC Account Freeze Phishing": (
         "DEAR CUSTOMER, YOUR SBI YONO ACCOUNT WILL BE SUSPENDED TODAY DUE TO INCOMPLETE PAN KYC. "
         "UPDATE IMMEDIATELY AT http://sbi-kyc-update-verify.in TO AVOID PERMANENT ACCOUNT BLOCK."
     ),
-    "📲 Malicious APK Wedding / Delivery File": (
+    "📲 6. Malicious APK Wedding Invite Spyware": (
         "Welcome! You are cordially invited to our family wedding ceremony. Download and install the digital invitation "
         "card app (Wedding_Invite_2026.apk) to view venue location and RSVP details."
     ),
-    "🎙️ AI Voice-Clone Family Emergency Scam": (
+    "🎙️ 7. AI Voice-Clone Family Emergency Scam": (
         "Transcript of frantic call: 'Mom/Dad, please don't tell anyone—I got into a minor accident and the police "
         "are holding my phone. Transfer ₹35,000 to this officer's UPI ID right now so they let me go before it goes on record!'"
     ),
-    "✅ Legitimate Bank Alert (Control Test)": (
+    "⚡ 8. Fake Electricity Bill Disconnection Threat": (
+        "Dear Consumer, Your electricity power supply will be disconnected tonight at 9:30 PM because your previous month "
+        "bill was not updated. Immediately call our Electricity Officer at 98301-XXXXX and install QuickSupport app."
+    ),
+    "🎓 9. Fake MNC Job Offer / Security Deposit Scam": (
+        "Congratulations! Your resume is shortlisted for Data Analyst at Infosys/TCS (CTC 9.5 LPA). Pay a refundable "
+        "laptop & onboarding security deposit of ₹4,500 via UPI within 2 hours to release your official offer letter."
+    ),
+    "✅ 10. Legitimate Bank Alert (Control Benchmark)": (
         "Dear Customer, Rs. 1,250.00 has been debited from A/c XX4821 on 12-12-26 via UPI Ref 634910284. "
         "If not done by you, call 1800-258-6161 immediately to block your card. Never share OTP/PIN with anyone."
     ),
 }
 
 with st.sidebar:
-    st.header("⚙️ SOC Forensic Engine")
+    st.header("⚙️ SOC Command Center")
     if not api_key:
         api_key = st.text_input("Enter Gemini API Key", type="password")
     else:
-        st.success("Gemini API Key Active ✅")
+        st.success("Gemini API Engine Online ✅")
 
     st.divider()
-    st.subheader("⚡ 8 Real-World Test Scenarios")
-    preset = st.selectbox("Select Scenario Dataset:", list(PRESET_TEXTS.keys()))
-    st.info("💡 Try both high-risk scams and the Legitimate Bank Alert control test.")
+    st.subheader("📂 10 Real-World Dataset Cases")
+    preset = st.selectbox("Select Real-World Scenario:", list(PRESET_TEXTS.keys()))
+    st.caption("Includes 9 high-frequency real-world fraud vectors + 1 legitimate control benchmark.")
 
-col1, col2 = st.columns([1.05, 1.15])
+col1, col2 = st.columns([1.0, 1.2])
 
 with col1:
-    st.subheader("🔍 Submit Threat Evidence")
+    st.subheader("🔍 Evidence Ingestion")
     suspect_text = st.text_area(
         "Suspicious SMS, WhatsApp Message, Email, or Call Transcript:",
         value=PRESET_TEXTS[preset],
-        height=180,
-        placeholder="Paste suspicious text here or pick a scenario from the left sidebar...",
+        height=175,
+        placeholder="Paste suspicious message or pick any of the 10 scenarios on the left...",
     )
     uploaded_img = st.file_uploader(
-        "Optional Visual Evidence (Fake UPI Receipt, QR Code, Phishing Screenshot):",
+        "Upload Visual Evidence (Fake UPI Receipt, QR Code, Phishing Screenshot):",
         type=["png", "jpg", "jpeg"],
     )
     if uploaded_img:
-        st.image(Image.open(uploaded_img), caption="Uploaded Visual Evidence", width=260)
+        st.image(Image.open(uploaded_img), caption="Visual Evidence Loaded", width=260)
 
     target_lang = st.selectbox(
-        "Family Protection Card Language:",
+        "Family Protection Alert Language:",
         ["English", "Tamil (தமிழ்)", "Hindi (हिंदी)", "Spanish", "French"],
     )
-    scan_btn = st.button("🚀 Run Full Forensic & Behavioral Scan", type="primary")
+    scan_btn = st.button("🚀 Run Full 4-Graph Forensic & Solution Scan", type="primary")
 
-if scan_btn:
+ if scan_btn:
     if not api_key:
         st.error("Please add your GEMINI_API_KEY in Streamlit Secrets or the sidebar.")
     elif not suspect_text.strip() and uploaded_img is None:
         st.warning("Please enter suspicious text or upload an image first.")
     else:
-        with st.spinner("Running deep linguistic forensics, risk scoring & defense protocol generation..."):
+        with st.spinner("Executing multi-modal forensics, kill-chain mapping & incident response protocol..."):
             try:
                 client = genai.Client(api_key=api_key)
 
                 prompt = f"""
-                You are an elite cyber-forensics, behavioral psychology, and fraud incident-response AI analyst.
+                You are an elite cyber-forensics, behavioral psychology, and incident-response AI analyst.
                 Analyze the provided text and/or image for fraud, phishing, malware, social engineering, or visual forgery.
                 Weigh actual dangerous action requests (asking for OTP, UPI PIN, APK installation, screen sharing, secrecy, urgent money transfer)
                 much higher than mere urgent tone in legitimate bank alerts.
@@ -180,37 +193,20 @@ if scan_btn:
                 Return ONLY valid JSON with this exact schema:
                 {{
                   "verdict": "CRITICAL THREAT" | "SUSPICIOUS" | "SAFE",
+                  "risk_score": <integer 0-100>,
                   "confidence_score": <integer 0-100>,
                   "scam_type": "<specific category>",
-                  "forensic_summary": "<3-4 detailed sentences explaining the exact technical & behavioral mechanics of this message>",
-                  "red_flags": ["<specific flag 1>", "<specific flag 2>", "<specific flag 3>", "<specific flag 4>"],
-                  "solution_steps": [
-                    "<Immediate Action 1: What to do right now>",
-                    "<Verification Step 2: How to verify safely via official channels>",
-                    "<Reporting / Containment Step 3: Official helpline e.g. 1930 / cybercrime.gov.in or device action>"
-                  ],
+                  "forensic_summary": "<3-4 detailed sentences explaining exact technical & psychological mechanics>",
+                  "indicators_of_compromise": ["<Extracted suspicious link, fake authority, payment trap, or requested credential 1>", "<IoC 2>", "<IoC 3>"],
+                  "red_flags": ["<flag 1>", "<flag 2>", "<flag 3>", "<flag 4>"],
+                  "reality_check": "<2 sentences contrasting how this message behaves vs. how genuine banks/police/companies actually operate>",
+                  "solution_immediate": ["<Step 1: What to do in the next 60 seconds>", "<Step 2: Device/account isolation step>"],
+                  "solution_verification": ["<Step 1: How to verify through official channels>", "<Step 2: Safe cross-check rule>"],
+                  "solution_recovery": ["<Step 1: Emergency freeze/reporting e.g. India Cyber Helpline 1930 & cybercrime.gov.in or local bank fraud desk>", "<Step 2: Evidence preservation step>"],
                   "psychology_scores": {{
                     "Urgency": <integer 0-100>,
                     "Fear_Intimidation": <integer 0-100>,
-                    "Authority_Impersonation": <integer 0-100>,
-                    "Greed_Reward_Bait": <integer 0-100>,
-                    "Secrecy_Isolation": <integer 0-100>
-                  }},
-                  "risk_dimensions": {{
-                    "Financial_Loss_Risk": <integer 0-100>,
-                    "Identity_Data_Theft": <integer 0-100>,
-                    "Psychological_Coercion": <integer 0-100>,
-                    "Technical_Deception": <integer 0-100>
-                  }},
-                  "honeypot_reply": "<A safe, clever, non-identifying reply designed to stall the scammer and waste their time>",
-                  "family_alert_card": "<A clear, warm, jargon-free warning message in {target_lang} that the user can copy-paste to WhatsApp to protect parents or grandparents>"
-                }}
-                """
-
-                contents = [prompt]
-                if suspect_text.strip():
-                    contents.append(f"SUSPICIOUS TEXT:\n{suspect_text}")
-                if uploaded_img is not None:
+if uploaded_img is not None:
                     img = Image.open(uploaded_img)
                     contents.append(img)
 
@@ -226,9 +222,10 @@ if scan_btn:
                 result = json.loads(response.text)
 
                 with col2:
-                    st.subheader("📊 Forensic Verdict & Deep Analysis")
+                    st.subheader("📊 Executive Forensic Verdict")
                     verdict = result.get("verdict", "SUSPICIOUS")
-                    conf = result.get("confidence_score", 85)
+                    risk_score = result.get("risk_score", 85)
+                    conf = result.get("confidence_score", 90)
                     scam_type = result.get("scam_type", "Unknown Threat")
 
                     css_class = (
@@ -242,7 +239,7 @@ if scan_btn:
                     st.markdown(
                         f"""
                         <div class="{css_class}">
-                            <h3>{verdict} — {conf}% Confidence</h3>
+                            <h3>{verdict} (Risk: {risk_score}/100 | {conf}% Confidence)</h3>
                             <p><strong>Attack Vector:</strong> {scam_type}</p>
                             <p>{result.get("forensic_summary", "")}</p>
                         </div>
@@ -250,19 +247,44 @@ if scan_btn:
                         unsafe_allow_html=True,
                     )
 
-                    chart_tab1, chart_tab2 = st.tabs(
-                        ["🧠 Psychological Radar", "📈 Threat Impact Breakdown"]
+                    g_tab1, g_tab2, g_tab3, g_tab4 = st.tabs(
+                        [
+                            "🎯 Threat Gauge",
+                            "🧠 Psychology Radar",
+                            "📊 Impact Breakdown",
+                            "⛓️ Scam Kill-Chain",
+                        ]
                     )
 
-                    with chart_tab1:
+                    with g_tab1:
+                        fig_gauge = go.Figure(
+                            go.Indicator(
+                                mode="gauge+number",
+                                value=risk_score,
+                                title={"text": "Overall Fraud Risk Index", "font": {"color": "#e2e8f0"}},
+                                gauge={
+                                    "axis": {"range":, "tickcolor": "#94a3b8"},
+                                    "bar": {"color": "#38bdf8"},
+                                    "bgcolor": "rgba(15, 23, 42, 0.6)",
+                                    "steps": [
+                                        {"range":, "color": "rgba(34, 197, 94, 0.35)"},
+                                        {"range":, "color": "rgba(245, 158, 11, 0.35)"},
+                                        {"range":, "color": "rgba(239, 68, 68, 0.45)"},
+                                    ],
+                                },
+                            )
+                        )
+                        fig_gauge.update_layout(
+                            height=280,
+                            margin=dict(l=30, r=30, t=40, b=20),
+                            paper_bgcolor="rgba(0,0,0,0)",
+                            font=dict(color="#e2e8f0"),
+                        )
+                        st.plotly_chart(fig_gauge, use_container_width=True)
+
+                    with g_tab2:
                         scores = result.get("psychology_scores", {})
-                        categories = [
-                            "Urgency",
-                            "Fear & Intimidation",
-                            "Authority",
-                            "Greed / Bait",
-                            "Secrecy",
-                        ]
+                        categories = ["Urgency", "Fear", "Authority", "Greed / Bait", "Secrecy"]
                         values = [
                             scores.get("Urgency", 0),
                             scores.get("Fear_Intimidation", 0),
@@ -270,7 +292,6 @@ if scan_btn:
                             scores.get("Greed_Reward_Bait", 0),
                             scores.get("Secrecy_Isolation", 0),
                         ]
-
                         fig_radar = go.Figure(
                             data=go.Scatterpolar(
                                 r=values + [values[0]],
@@ -287,45 +308,38 @@ if scan_btn:
                                 angularaxis=dict(color="#e2e8f0"),
                             ),
                             showlegend=False,
-                            height=300,
+                            height=280,
                             margin=dict(l=40, r=40, t=25, b=25),
                             paper_bgcolor="rgba(0,0,0,0)",
                             font=dict(color="#e2e8f0"),
                         )
                         st.plotly_chart(fig_radar, use_container_width=True)
 
-                    with chart_tab2:
+                    with g_tab3:
                         r_dims = result.get("risk_dimensions", {})
-                        bar_labels = [
-                            "Financial Loss",
-                            "Identity / Data Theft",
-                            "Psychological Coercion",
-                            "Technical Deception",
-                        ]
+                        bar_labels = ["Financial Loss", "Identity Theft", "Coercion", "Tech Deception"]
                         bar_vals = [
                             r_dims.get("Financial_Loss_Risk", 0),
                             r_dims.get("Identity_Data_Theft", 0),
                             r_dims.get("Psychological_Coercion", 0),
                             r_dims.get("Technical_Deception", 0),
                         ]
-                        bar_colors = ["#ef4444", "#f97316", "#eab308", "#38bdf8"]
-
                         fig_bar = go.Figure(
                             data=[
                                 go.Bar(
                                     x=bar_vals,
                                     y=bar_labels,
                                     orientation="h",
-                                    marker_color=bar_colors,
+                                    marker_color=["#ef4444", "#f97316", "#eab308", "#38bdf8"],
                                     text=[f"{v}%" for v in bar_vals],
                                     textposition="auto",
                                 )
                             ]
                         )
                         fig_bar.update_layout(
-                            xaxis=dict(range=[0, 100], title="Severity Score (0-100)", color="#94a3b8"),
+                            xaxis=dict(range=[0, 100], color="#94a3b8"),
                             yaxis=dict(autorange="reversed", color="#e2e8f0"),
-                            height=300,
+                            height=280,
                             margin=dict(l=20, r=20, t=25, b=25),
                             paper_bgcolor="rgba(0,0,0,0)",
                             plot_bgcolor="rgba(15, 23, 42, 0.6)",
@@ -333,34 +347,68 @@ if scan_btn:
                         )
                         st.plotly_chart(fig_bar, use_container_width=True)
 
+                    with g_tab4:
+                        kc = result.get("kill_chain_stages", {})
+                        fig_funnel = go.Figure(
+                            go.Funnel(
+                                y=[
+                                    "1. Hook & Lure",
+                                    "2. Panic & Isolation",
+                                    "3. PIN / App Trap",
+                                    "4. Direct Fund Drain",
+                                ],
+                                x=[
+                                    kc.get("Stage_1_Hook_Lure", 0),
+                                    kc.get("Stage_2_Panic_Isolation", 0),
+                                    kc.get("Stage_3_Credential_App_Trap", 0),
+                                    kc.get("Stage_4_Direct_Fund_Drain", 0),
+                                ],
+                                textinfo="value+percent initial",
+                                marker={"color": ["#38bdf8", "#818cf8", "#f59e0b", "#ef4444"]},
+                            )
+                        )
+                        fig_funnel.update_layout(
+                            height=280,
+                            margin=dict(l=20, r=20, t=25, b=25),
+                            paper_bgcolor="rgba(0,0,0,0)",
+                            font=dict(color="#e2e8f0"),
+                        )
+                        st.plotly_chart(fig_funnel, use_container_width=True)
+
                 st.divider()
-                c1, c2 = st.columns(2)
+                st.subheader("🔬 Deep Forensic Telemetry & Reality Check")
+                t1, t2, t3 = st.columns(3)
 
-                with c1:
-                    st.subheader("🚩 Forensic Red Flags")
-                    flags_list = "".join([f"<li>{f}</li>" for f in result.get("red_flags", [])])
-                    st.markdown(f'<div class="glass-card"><ul>{flags_list}</ul></div>', unsafe_allow_html=True)
+                with t1:
+                    st.markdown("**🚩 Detected Red Flags**")
+                    for f in result.get("red_flags", []):
+                        st.error(f"• {f}")
 
-                with c2:
-                    st.subheader("🛡️ Actionable Defense & Solution Protocol")
-                    sol_list = "".join([f"<li>{s}</li>" for s in result.get("solution_steps", [])])
-                    st.markdown(f'<div class="glass-card"><ol>{sol_list}</ol></div>', unsafe_allow_html=True)
+                with t2:
+                    st.markdown("**🧬 Indicators of Compromise (IoCs)**")
+                    for i in result.get("indicators_of_compromise", []):
+                        st.warning(f"• {i}")
 
-                c3, c4 = st.columns(2)
+                with t3:
+                    st.markdown("**⚖️ Real-World Protocol Check**")
+                    st.info(result.get("reality_check", ""))
 
-                with c3:
-                    st.subheader("🍯 AI Honeypot Counter-Reply")
-                    st.markdown(
-                        f'<div class="glass-card"><strong>Safe Stalling Reply:</strong><br><br>{result.get("honeypot_reply", "")}</div>',
-                        unsafe_allow_html=True,
-                    )
+                st.subheader("🛡️ 3-Stage Real-World Defense & Recovery Playbook")
+                s1, s2, s3 = st.columns(3)
 
-                with c4:
-                    st.subheader(f"👨‍👩‍👧 Family Protection Card ({target_lang})")
-                    st.markdown(
-                        f'<div class="glass-card"><strong>Share on WhatsApp:</strong><br><br>{result.get("family_alert_card", "")}</div>',
-                        unsafe_allow_html=True,
-                    )
+                with s1:
+                    st.markdown("**⚡ Stage 1: Next 60 Seconds**")
+                    for idx, step in enumerate(result.get("solution_immediate", []), 1):
+                        st.write(f"**{idx}.** {step}")
 
-            except Exception as e:
-                st.error(f"Forensic scan error: {e}")
+                with s2:
+                    st.markdown("**✅ Stage 2: Safe Verification**")
+                    for idx, step in enumerate(result.get("solution_verification", []), 1):
+                        st.write(f"**{idx}.** {step}")
+
+                with s3:
+                    st.markdown("**🚨 Stage 3: Freeze & Report (Helpline 1930)**")
+                    for idx, step in enumerate(result.get("solution_recovery", []), 1):
+                        st.write(f"**{idx}.** {step}")
+
+                st.divider()
