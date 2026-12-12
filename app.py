@@ -114,7 +114,7 @@ PRESET_TEXTS = {
         "due to prohibited items. Press 1 immediately to speak with a verification officer or face legal prosecution."
     ),
     "🏦 5. Fake Bank PAN/KYC Account Freeze Phishing": (
-        "DEAR CUSTOMER, YOUR SBI YONO ACCOUNT WILL BE SUSPENDED TODAY DUE TO INCOMPLETE PAN KYC. "
+        "DEAR CUSTOMER, YOUR SBI YONO ACCOUNT WILL BE SUSPENDED TODAY DUE TO INCOMPLETE PAN KYC."
         "UPDATE IMMEDIATELY AT http://sbi-kyc-update-verify.in TO AVOID PERMANENT ACCOUNT BLOCK."
     ),
     "📲 6. Malicious APK Wedding Invite Spyware": (
@@ -168,13 +168,13 @@ with col1:
     if uploaded_img:
         st.image(Image.open(uploaded_img), caption="Visual Evidence Loaded", width=260)
 
-    target_lang = st.selectbox(
+        target_lang = st.selectbox(
         "Family Protection Alert Language:",
         ["English", "Tamil (தமிழ்)", "Hindi (हिंदी)", "Spanish", "French"],
     )
     scan_btn = st.button("🚀 Run Full 4-Graph Forensic & Solution Scan", type="primary")
 
- if scan_btn:
+if scan_btn:
     if not api_key:
         st.error("Please add your GEMINI_API_KEY in Streamlit Secrets or the sidebar.")
     elif not suspect_text.strip() and uploaded_img is None:
