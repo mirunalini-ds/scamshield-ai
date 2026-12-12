@@ -7,10 +7,8 @@ import json
 import os
 import tempfile
 
-# Page Configuration
 st.set_page_config(page_title="ScamShield AI | Cyber Forensics", page_icon="🛡️", layout="wide")
 
-# Custom Cyberpunk / SOC Command Center CSS
 st.markdown("""
 <style>
     .stApp {
@@ -46,11 +44,9 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# Header
 st.title("🛡️ ScamShield AI: Autonomous Fraud Defense")
 st.markdown("**Text, Screenshot & Voice-Call Forensics • Psychological Radar • AI Honeypot Simulator**")
 
-# Sidebar
 with st.sidebar:
     st.header("⚡ SOC Command Center")
     api_key = st.text_input("Gemini API Key", type="password", value=os.getenv("GEMINI_API_KEY", ""))
@@ -58,11 +54,10 @@ with st.sidebar:
     st.subheader("🌐 Family Alert Language")
     alert_lang = st.selectbox("Translate warning card into:", ["English", "Tamil (தமிழ்)", "Hindi (हिंदी)"])
     st.markdown("---")
-    enable_honeypot = st.checkbox("🕵️‍♂️ Generate AI Scam-Bait Simulation", value=True, help="Simulates how an AI decoy safely exposes the scammer's hidden trap without real user data.")
+    enable_honeypot = st.checkbox("🕵️‍♂️ Generate AI Scam-Bait Simulation", value=True)
     st.markdown("---")
     st.info("🔒 **Zero-Retention Privacy:** Text, screenshots, and voice notes are analyzed in memory and never stored.")
 
-# 3 Multi-Modal Input Tabs
 tab1, tab2, tab3 = st.tabs([
     "📩 SMS / WhatsApp / Link",
     "📸 Screenshot & QR Forensics",
@@ -98,7 +93,6 @@ with tab3:
         st.audio(audio_file)
         uploaded_audio = audio_file
 
-# Analyze Button
 if st.button("🚀 INITIATE FULL FORENSIC SCAN", type="primary", use_container_width=True):
     if not api_key:
         st.error("⚠️ Enter your Gemini API Key in the left sidebar first!")
@@ -168,7 +162,6 @@ if st.button("🚀 INITIATE FULL FORENSIC SCAN", type="primary", use_container_w
                 data = json.loads(response.text)
 
                 st.markdown("---")
-                # Top Metrics Row
                 col1, col2, col3 = st.columns(3)
                 risk = data["risk_level"]
                 css_class = "risk-high" if "HIGH" in risk else ("risk-med" if "MEDIUM" in risk else "risk-low")
@@ -183,7 +176,6 @@ if st.button("🚀 INITIATE FULL FORENSIC SCAN", type="primary", use_container_w
 
                 st.markdown("<br>", unsafe_allow_html=True)
 
-                # Two-Column Results: Findings + Social Engineering Radar
                 left_col, right_col = st.columns([1.2, 1])
 
                 with left_col:
@@ -199,3 +191,11 @@ if st.button("🚀 INITIATE FULL FORENSIC SCAN", type="primary", use_container_w
                     st.subheader("🧠 Psychological Trigger Radar")
                     triggers = data["triggers"]
                     categories = ["Urgency", "Greed / Reward", "Fear / Authority", "Fake Trust", "Secrecy"]
+                    values = [
+                        triggers.get("Urgency", 0),
+                        triggers.get("Greed_Reward", 0),
+                        triggers.get("Fear_Authority", 0),
+                        triggers.get("Fake_Trust", 0),
+                        triggers.get("Secrecy_Isolation", 0)
+                    ]
+
