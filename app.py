@@ -210,7 +210,7 @@ if scan_btn:
                 contents = [prompt]
                 if suspect_text.strip():
                     contents.append(f"SUSPICIOUS TEXT:\n{suspect_text}")
- if uploaded_img is not None:
+                if uploaded_img is not None:
                     img = Image.open(uploaded_img)
                     contents.append(img)
 
