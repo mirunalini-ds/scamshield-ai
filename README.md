@@ -52,7 +52,7 @@ Instead of basic spam filtering, ScamShield AI inspects suspicious SMS/WhatsApp 
 3. **Set your Gemini API key:**
    Create a `.streamlit/secrets.toml` file in the project root:
    ```toml
-   GEMINI_API_KEY = api_key = st.secrets.get("GEMINI_API_KEY", os.environ.get("GEMINI_API_KEY", ""))
+   GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
 
    ```
 
