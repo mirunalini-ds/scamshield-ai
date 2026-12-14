@@ -96,7 +96,7 @@ else:
                 if uploaded_img is not None:
                     contents.append(Image.open(uploaded_img))
 
-                                response = None
+                response = None
                 last_err = None
                 for model_id in ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"]:
                     try:
