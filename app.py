@@ -146,7 +146,7 @@ if scan_btn:
                 st.markdown("### 🛡️ Real-World Defense & Recovery Bento")
                 b1, b2, b3 = st.columns(3, gap="medium")
 
-             with b1:
+              with b1:
                  with st.container(border=True):
                      st.markdown("#### 🚩 Red Flags & IoCs")
                      for flag in red_flags:
