@@ -1,27 +1,140 @@
 CSS_STYLE = """
 <style>
+@import url('https://googleapis.com');
+
+@keyframes auroraShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeSlideUp {
+    0% { opacity: 0; transform: translateY(16px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseOrb {
+    0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.75); }
+    70% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+}
+
+@keyframes shimmerSweep {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
 .stApp {
-    background-color: #040711;
-    background-image:
-        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 38%),
-        radial-gradient(circle at 88% 82%, rgba(139, 92, 246, 0.16) 0%, transparent 38%),
-        linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
-    color: #e2e8f0;
+    background: linear-gradient(-45deg, #050816, #0B1026, #0F1535, #070B1E);
+    background-size: 300% 300%;
+    animation: auroraShift 16s ease infinite;
+    color: #F8FAFC;
 }
+
 section[data-testid="stSidebar"] {
-    background-color: rgba(10, 15, 29, 0.95);
-    border-right: 1px solid rgba(56, 189, 248, 0.25);
+    background-color: rgba(9, 13, 30, 0.92);
+    backdrop-filter: blur(16px);
+    border-right: 1px solid rgba(99, 102, 241, 0.22);
 }
+
+div[data-testid="stMetric"] {
+    background: linear-gradient(145deg, rgba(19, 25, 52, 0.88), rgba(12, 17, 36, 0.92));
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: 18px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    animation: fadeSlideUp 0.55s ease-out both;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-4px);
+    border-color: rgba(129, 140, 248, 0.65);
+    box-shadow: 0 14px 36px rgba(79, 70, 229, 0.28);
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: linear-gradient(160deg, rgba(17, 23, 48, 0.9), rgba(11, 15, 33, 0.94));
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(99, 102, 241, 0.24) !important;
+    border-radius: 20px !important;
+    padding: 20px !important;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.42);
+    animation: fadeSlideUp 0.65s ease-out both;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    transform: translateY(-4px);
+    border-color: rgba(99, 102, 241, 0.6) !important;
+    box-shadow: 0 18px 42px rgba(79, 70, 229, 0.25);
+}
+
+.neuro-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(79, 70, 229, 0.16);
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #C7D2FE;
+    margin-bottom: 8px;
+}
+
+.neuro-dot {
+    width: 9px;
+    height: 9px;
+    background-color: #818CF8;
+    border-radius: 50%;
+    animation: pulseOrb 2s infinite;
+}
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background-color: rgba(8, 12, 28, 0.85);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 10px;
+    color: #94A3B8;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, #6366F1, #4F46E5) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.45);
+}
+
 .stButton>button {
     width: 100%;
-    border-radius: 10px;
-    font-weight: 700;
-    background: linear-gradient(90deg, #0284c7, #4f46e5);
-    color: white;
-    border: none;
-    padding: 12px 18px;
+    border-radius: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    background: linear-gradient(90deg, #4F46E5, #7C3AED, #6366F1, #4F46E5);
+    background-size: 200% auto;
+    color: #FFFFFF;
+    border: 1px solid rgba(165, 180, 252, 0.35);
+    padding: 13px 20px;
+    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stButton>button:hover {
+    animation: shimmerSweep 2.2s linear infinite;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.65);
 }
 </style>
 """
