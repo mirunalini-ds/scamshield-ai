@@ -10,47 +10,55 @@ from data import CSS_STYLE, PRESET_TEXTS
 st.set_page_config(page_title="ScamShield AI | Autonomous Fraud Defence", page_icon="🛡️", layout="wide")
 st.markdown(CSS_STYLE, unsafe_allow_html=True)
 
-st.title("🛡️ ScamShield AI: Autonomous Cyber-Forensics & Fraud Defence")
-st.caption("4-Engine Visual Telemetry • Kill-Chain Analysis • Real-World Incident Response Playbook")
-
-api_key = st.secrets.get("GEMINI_API_KEY", os.environ.get("GEMINI_API_KEY", ""))
-
 with st.sidebar:
-    st.header("⚙️ SOC Command Center")
-    if not api_key:
-        api_key = st.text_input("Enter Gemini API Key", type="password")
-    else:
-        st.success("Gemini API Engine Online ✅")
+    st.markdown("### 🛡️ ScamShield AI")
+    st.caption("Neuro-Forensic Security Hub")
     st.divider()
-    st.subheader("📂 10 Real-World Dataset Cases")
-    preset = st.selectbox("Select Real-World Scenario:", list(PRESET_TEXTS.keys()))
+    api_key = st.secrets.get("GEMINI_API_KEY", os.environ.get("GEMINI_API_KEY", ""))
+    if not api_key:
+        api_key = st.text_input("Gemini API Key", type="password")
+    else:
+        st.success("Neural Engine Online")
 
-col1, col2 = st.columns([1.0, 1.2])
+    st.markdown("#### Quick Scenarios")
+    preset = st.selectbox("Dataset Preset", list(PRESET_TEXTS.keys()))
+    target_lang = st.selectbox("Family Alert Language", ["English", "Tamil (தமிழ்)", "Hindi (हिंदी)", "Spanish", "French"])
 
-with col1:
-    st.subheader("🔍 Evidence Ingestion")
-    suspect_text = st.text_area("Suspicious SMS, WhatsApp, Email, or Call Transcript:", value=PRESET_TEXTS[preset], height=175)
-    uploaded_img = st.file_uploader("Upload Visual Evidence (Receipt, QR Code, Screenshot):", type=["png", "jpg", "jpeg"])
-    if uploaded_img is not None:
-        st.image(Image.open(uploaded_img), caption="Visual Evidence Loaded", width=260)
-    target_lang = st.selectbox("Family Protection Alert Language:", ["English", "Tamil (தமிழ்)", "Hindi (हिंदी)", "Spanish", "French"])
-    scan_btn = st.button("🚀 Run Full 4-Graph Forensic & Solution Scan", type="primary")
+st.markdown('<div class="neuro-badge"><span class="neuro-dot"></span>SCAMSHIELD NEURAL ENGINE • LIVE PROTECTION</div>', unsafe_allow_html=True)
+st.markdown("## Welcome back, Defender 👋")
+st.caption("Real-time multi-modal fraud forensics, behavioral radar telemetry, and automated incident response.")
+
+left_col, right_col = st.columns([1.05, 1.35], gap="large")
+
+with left_col:
+    with st.container(border=True):
+        st.markdown("#### 🔍 Evidence Ingestion")
+        suspect_text = st.text_area(
+            "Message, Transcript, or URL",
+            value=PRESET_TEXTS[preset],
+            height=170,
+            placeholder="Paste suspicious SMS, WhatsApp text, or call transcript...",
+        )
+        uploaded_img = st.file_uploader("Upload Receipt / QR / Phishing Screenshot", type=["png", "jpg", "jpeg"])
+        if uploaded_img is not None:
+            st.image(Image.open(uploaded_img), caption="Visual Evidence", width=250)
+        scan_btn = st.button("✨ Run Autonomous Forensic Scan", type="primary")
 
 if scan_btn:
     if not api_key:
-        st.error("Please add your GEMINI_API_KEY in Streamlit Secrets or the sidebar.")
+        st.error("Please configure GEMINI_API_KEY in Streamlit Secrets or the sidebar.")
     elif not suspect_text.strip() and uploaded_img is None:
         st.warning("Please enter suspicious text or upload an image first.")
     else:
-        with st.spinner("Executing multi-modal forensics, kill-chain mapping & incident response protocol..."):
+        with st.spinner("Analyzing behavioral patterns, kill-chain stages & defense protocols..."):
             try:
                 client = genai.Client(api_key=api_key)
                 prompt = (
                     "You are an elite cyber-forensics and fraud incident-response AI analyst. Analyze the text/image for fraud, phishing, malware, or social engineering. "
                     "Weigh dangerous action requests (OTP, UPI PIN, APK install, screen sharing, secrecy, urgent money transfer) higher than urgent tone in legitimate bank alerts. "
-                    "Return ONLY valid JSON with keys: verdict ('CRITICAL THREAT'|'SUSPICIOUS'|'SAFE'), risk_score (0-100), confidence_score (0-100), scam_type, forensic_summary (3-4 sentences), "
-                    "indicators_of_compromise (list of 3 strings), red_flags (list of 4 strings), reality_check (2 sentences comparing scam vs real protocol), "
-                    "solution_immediate (list of 2 next-60-second actions), solution_verification (list of 2 safe verification steps), "
+                    "Return ONLY valid JSON with keys: verdict ('CRITICAL THREAT'|'SUSPICIOUS'|'SAFE'), risk_score (0-100), confidence_score (0-100), scam_type, forensic_summary (3 sentences), "
+                    "indicators_of_compromise (list of 3 strings), red_flags (list of 4 strings), reality_check (2 sentences), "
+                    "solution_immediate (list of 2 next-60-second actions), solution_verification (list of 2 verification steps), "
                     "solution_recovery (list of 2 freeze/reporting steps mentioning Helpline 1930 & cybercrime.gov.in), "
                     "psychology_scores (dict: Urgency, Fear_Intimidation, Authority_Impersonation, Greed_Reward_Bait, Secrecy_Isolation 0-100), "
                     "risk_dimensions (dict: Financial_Loss_Risk, Identity_Data_Theft, Psychological_Coercion, Technical_Deception 0-100), "
@@ -70,85 +78,82 @@ if scan_btn:
                 )
                 result = json.loads(response.text)
 
-                with col2:
-                    st.subheader("📊 Executive Forensic Verdict")
-                    verdict = result.get("verdict", "SUSPICIOUS")
-                    risk_score = result.get("risk_score", 85)
-                    conf = result.get("confidence_score", 90)
-                    header = f"**{verdict}** — Risk Score: **{risk_score}/100** | Confidence: **{conf}%** | Vector: **{result.get('scam_type', 'Unknown')}**"
-                    if "CRITICAL" in verdict.upper():
-                        st.error(header)
-                    elif "SAFE" in verdict.upper():
-                        st.success(header)
-                    else:
-                        st.warning(header)
-                    st.write(result.get("forensic_summary", ""))
+                verdict = result.get("verdict", "SUSPICIOUS")
+                risk_score = result.get("risk_score", 85)
+                conf = result.get("confidence_score", 90)
+                red_flags = result.get("red_flags", [])
 
-                    g1, g2, g3, g4 = st.tabs(["🎯 Threat Gauge", "🧠 Psychology Radar", "📊 Impact Breakdown", "⛓️ Scam Kill-Chain"])
+                with right_col:
+                    m1, m2, m3 = st.columns(3)
+                    m1.metric("Fraud Risk Index", f"{risk_score}/100", verdict)
+                    m2.metric("AI Confidence", f"{conf}%", "Verified")
+                    m3.metric("Red Flags", f"{len(red_flags)} Detected", result.get("scam_type", "Threat")[:20])
 
-                    with g1:
-                        fig_g = go.Figure(go.Indicator(mode="gauge+number", value=risk_score, title={"text": "Fraud Risk Index"}, gauge={"axis": {"range": [0, 100]}, "bar": {"color": "#38bdf8"}}))
-                        fig_g.update_layout(height=270, margin=dict(l=25, r=25, t=40, b=15), paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#e2e8f0"))
-                        st.plotly_chart(fig_g, use_container_width=True)
+                    with st.container(border=True):
+                        st.markdown("#### 📊 Visual Threat Telemetry")
+                        g1, g2, g3, g4 = st.tabs(["🎯 Risk Gauge", "🧠 Psychology Radar", "📊 Impact", "⛓️ Kill-Chain"])
 
-                    with g2:
-                        ps = result.get("psychology_scores", {})
-                        cats = ["Urgency", "Fear", "Authority", "Greed", "Secrecy"]
-                        vals = [ps.get("Urgency", 0), ps.get("Fear_Intimidation", 0), ps.get("Authority_Impersonation", 0), ps.get("Greed_Reward_Bait", 0), ps.get("Secrecy_Isolation", 0)]
-                        fig_r = go.Figure(go.Scatterpolar(r=vals + [vals[0]], theta=cats + [cats[0]], fill="toself", line=dict(color="#38bdf8")))
-                        fig_r.update_layout(polar=dict(radialaxis=dict(visible=True, range=[0, 100])), showlegend=False, height=270, margin=dict(l=35, r=35, t=25, b=20), paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#e2e8f0"))
-                        st.plotly_chart(fig_r, use_container_width=True)
+                        with g1:
+                            fig_g = go.Figure(go.Indicator(
+                                mode="gauge+number",
+                                value=risk_score,
+                                gauge={"axis": {"range": [0, 100]}, "bar": {"color": "#6366F1"}, "bgcolor": "#0B0F22"},
+                            ))
+                            fig_g.update_layout(height=250, margin=dict(l=20, r=20, t=25, b=10), paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#F8FAFC"))
+                            st.plotly_chart(fig_g, use_container_width=True)
 
-                    with g3:
-                        rd = result.get("risk_dimensions", {})
-                        fig_b = go.Figure(go.Bar(x=[rd.get("Financial_Loss_Risk", 0), rd.get("Identity_Data_Theft", 0), rd.get("Psychological_Coercion", 0), rd.get("Technical_Deception", 0)], y=["Financial Loss", "Identity Theft", "Coercion", "Tech Deception"], orientation="h", marker_color=["#ef4444", "#f97316", "#eab308", "#38bdf8"]))
-                        fig_b.update_layout(xaxis=dict(range=[0, 100]), yaxis=dict(autorange="reversed"), height=270, margin=dict(l=20, r=20, t=25, b=20), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(15,23,42,0.5)", font=dict(color="#e2e8f0"))
-                        st.plotly_chart(fig_b, use_container_width=True)
+                        with g2:
+                            ps = result.get("psychology_scores", {})
+                            cats = ["Urgency", "Fear", "Authority", "Greed", "Secrecy"]
+                            vals = [ps.get("Urgency", 0), ps.get("Fear_Intimidation", 0), ps.get("Authority_Impersonation", 0), ps.get("Greed_Reward_Bait", 0), ps.get("Secrecy_Isolation", 0)]
+                            fig_r = go.Figure(go.Scatterpolar(r=vals + [vals[0]], theta=cats + [cats[0]], fill="toself", line=dict(color="#818CF8", width=2.5), fillcolor="rgba(99, 102, 241, 0.28)"))
+                            fig_r.update_layout(polar=dict(bgcolor="#0B0F22", radialaxis=dict(visible=True, range=[0, 100])), showlegend=False, height=250, margin=dict(l=35, r=35, t=20, b=15), paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#F8FAFC"))
+                            st.plotly_chart(fig_r, use_container_width=True)
 
-                    with g4:
-                        kc = result.get("kill_chain_stages", {})
-                        fig_f = go.Figure(go.Funnel(y=["1. Hook & Lure", "2. Panic & Isolation", "3. PIN / App Trap", "4. Direct Fund Drain"], x=[kc.get("Stage_1_Hook_Lure", 0), kc.get("Stage_2_Panic_Isolation", 0), kc.get("Stage_3_Credential_App_Trap", 0), kc.get("Stage_4_Direct_Fund_Drain", 0)]))
-                        fig_f.update_layout(height=270, margin=dict(l=20, r=20, t=25, b=20), paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#e2e8f0"))
-                        st.plotly_chart(fig_f, use_container_width=True)
+                        with g3:
+                            rd = result.get("risk_dimensions", {})
+                            fig_b = go.Figure(go.Bar(
+                                x=[rd.get("Financial_Loss_Risk", 0), rd.get("Identity_Data_Theft", 0), rd.get("Psychological_Coercion", 0), rd.get("Technical_Deception", 0)],
+                                y=["Financial Loss", "Identity Theft", "Coercion", "Tech Deception"],
+                                orientation="h",
+                                marker_color=["#EF4444", "#F59E0B", "#818CF8", "#38BDF8"],
+                            ))
+                            fig_b.update_layout(xaxis=dict(range=[0, 100]), yaxis=dict(autorange="reversed"), height=250, margin=dict(l=15, r=15, t=20, b=15), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="#0B0F22", font=dict(color="#F8FAFC"))
+                            st.plotly_chart(fig_b, use_container_width=True)
 
-                st.divider()
-                st.subheader("🔬 Deep Forensic Telemetry & Reality Check")
-                t1, t2, t3 = st.columns(3)
-                with t1:
-                    st.markdown("**🚩 Detected Red Flags**")
-                    for flag in result.get("red_flags", []):
-                        st.error(f"• {flag}")
-                with t2:
-                    st.markdown("**🧬 Indicators of Compromise (IoCs)**")
-                    for ioc in result.get("indicators_of_compromise", []):
-                        st.warning(f"• {ioc}")
-                with t3:
-                    st.markdown("**⚖️ Real-World Protocol Check**")
-                    st.info(result.get("reality_check", ""))
+                        with g4:
+                            kc = result.get("kill_chain_stages", {})
+                            fig_f = go.Figure(go.Funnel(
+                                y=["1. Hook & Lure", "2. Panic & Isolation", "3. PIN / App Trap", "4. Direct Fund Drain"],
+                                x=[kc.get("Stage_1_Hook_Lure", 0), kc.get("Stage_2_Panic_Isolation", 0), kc.get("Stage_3_Credential_App_Trap", 0), kc.get("Stage_4_Direct_Fund_Drain", 0)],
+                                marker={"color": ["#6366F1", "#818CF8", "#F59E0B", "#EF4444"]},
+                            ))
+                            fig_f.update_layout(height=250, margin=dict(l=15, r=15, t=20, b=15), paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#F8FAFC"))
+                            st.plotly_chart(fig_f, use_container_width=True)
 
-                st.subheader("🛡️ 3-Stage Real-World Defense & Recovery Playbook")
-                s1, s2, s3 = st.columns(3)
-                with s1:
-                    st.markdown("**⚡ Stage 1: Next 60 Seconds**")
-                    for idx, step in enumerate(result.get("solution_immediate", []), 1):
-                        st.write(f"**{idx}.** {step}")
-                with s2:
-                    st.markdown("**✅ Stage 2: Safe Verification**")
-                    for idx, step in enumerate(result.get("solution_verification", []), 1):
-                        st.write(f"**{idx}.** {step}")
-                with s3:
-                    st.markdown("**🚨 Stage 3: Freeze & Report (Helpline 1930)**")
-                    for idx, step in enumerate(result.get("solution_recovery", []), 1):
-                        st.write(f"**{idx}.** {step}")
+                with left_col:
+                    with st.container(border=True):
+                        st.markdown("#### ✨ AI Forensic Co-Pilot Summary")
+                        if "CRITICAL" in verdict.upper():
+                            st.error(f"**{verdict}** — {result.get('scam_type', '')}")
+                        elif "SAFE" in verdict.upper():
+                            st.success(f"**{verdict}** — {result.get('scam_type', '')}")
+                        else:
+                            st.warning(f"**{verdict}** — {result.get('scam_type', '')}")
+                        st.write(result.get("forensic_summary", ""))
+                        st.info(f"**Protocol Check:** {result.get('reality_check', '')}")
 
-                st.divider()
-                c3, c4 = st.columns(2)
-                with c3:
-                    st.subheader("🍯 AI Honeypot Counter-Reply")
-                    st.info(result.get("honeypot_reply", ""))
-                with c4:
-                    st.subheader(f"👨‍👩‍👧 Family Protection Card ({target_lang})")
-                    st.success(result.get("family_alert_card", ""))
+                st.markdown("### 🛡️ Real-World Defense & Recovery Bento")
+                b1, b2, b3 = st.columns(3, gap="medium")
 
-            except Exception as e:
-                st.error(f"Forensic scan error: {e}")
+                with b1:
+                    with st.container(border=True):
+                        st.markdown("#### 🚩 Red Flags & IoCs")
+                        for flag in red_flags:
+                            st.write(f"• {flag}")
+                        for ioc in result.get("indicators_of_compromise", []):
+                            st.caption(f"IoC: {ioc}")
+
+                with b2:
+                    with st.container(border=True):
+                        st.markdown("#### ⚡ 3-Stage Action Playbook")
