@@ -2,137 +2,175 @@ CSS_STYLE = """
 <style>
 @import url('https://googleapis.com');
 
+@keyframes gridScroll {
+    0% { background-position: 0px 0px, 0px 0px, 50% 50%; }
+    100% { background-position: 40px 40px, 40px 40px, 50% 50%; }
+}
+
 @keyframes fadeSlideUp {
-    0% { opacity: 0; transform: translateY(12px); }
+    0% { opacity: 0; transform: translateY(14px); }
     100% { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes pulseOrb {
-    0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.85); }
-    70% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+@keyframes pulseBeacon {
+    0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.85); }
+    70% { box-shadow: 0 0 0 9px rgba(56, 189, 248, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
 }
 
 html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
 }
 
 .block-container {
-    padding-top: 1.4rem !important;
+    padding-top: 1.3rem !important;
     padding-bottom: 1.5rem !important;
 }
 
 .stApp {
-    background: radial-gradient(circle at 75% 12%, #161E46 0%, #070A19 48%, #040610 100%);
+    background-color: #030612;
+    background-image:
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 78% 14%, rgba(79, 70, 229, 0.26) 0%, #030612 62%);
+    background-size: 40px 40px, 40px 40px, 100% 100%;
+    animation: gridScroll 8s linear infinite;
     color: #F8FAFC;
 }
 
 section[data-testid="stSidebar"] {
-    background-color: #060917;
-    border-right: 1px solid rgba(99, 102, 241, 0.16);
+    background-color: rgba(5, 8, 22, 0.94);
+    backdrop-filter: blur(16px);
+    border-right: 1px solid rgba(56, 189, 248, 0.22);
 }
 
-textarea, input, div[data-baseweb="select"] > div {
-    background-color: #070B1A !important;
-    border: 1px solid rgba(99, 102, 241, 0.28) !important;
-    border-radius: 12px !important;
-    color: #F1F5F9 !important;
-}
-
-section[data-testid="stFileUploaderDropzone"] {
-    background-color: #070B1A !important;
-    border: 1px dashed rgba(99, 102, 241, 0.4) !important;
-    border-radius: 14px !important;
-}
-
-div[data-testid="stMetric"] {
-    background: linear-gradient(145deg, #101631, #0A0E22);
-    border: 1px solid rgba(99, 102, 241, 0.24);
-    border-radius: 18px;
-    padding: 16px 20px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+.hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.05rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    background: linear-gradient(90deg, #38BDF8, #818CF8, #C084FC);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 4px 0 6px 0;
     animation: fadeSlideUp 0.5s ease-out both;
-    transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-div[data-testid="stMetric"]:hover {
-    transform: translateY(-3px);
-    border-color: rgba(129, 140, 248, 0.65);
-}
-
-div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: linear-gradient(165deg, rgba(16, 22, 48, 0.92), rgba(9, 13, 29, 0.96));
-    border: 1px solid rgba(99, 102, 241, 0.22) !important;
-    border-radius: 20px !important;
-    padding: 20px !important;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-    animation: fadeSlideUp 0.6s ease-out both;
-    transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-div[data-testid="stVerticalBlockBorderWrapper"]:hover {
-    transform: translateY(-3px);
-    border-color: rgba(129, 140, 248, 0.55) !important;
+.hero-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: #94A3B8;
+    margin-bottom: 16px;
 }
 
 .neuro-badge {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: rgba(79, 70, 229, 0.16);
-    border: 1px solid rgba(129, 140, 248, 0.35);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.38);
     padding: 5px 14px;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    color: #C7D2FE;
-    margin-bottom: 4px;
+    letter-spacing: 0.08em;
+    color: #7DD3FC;
 }
 
 .neuro-dot {
     width: 8px;
     height: 8px;
-    background-color: #818CF8;
+    background-color: #38BDF8;
     border-radius: 50%;
-    animation: pulseOrb 2s infinite;
+    animation: pulseBeacon 1.8s infinite;
+}
+
+textarea, input, div[data-baseweb="select"] > div {
+    background-color: #060A1B !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    border-radius: 12px !important;
+    color: #F1F5F9 !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.85rem !important;
+}
+
+section[data-testid="stFileUploaderDropzone"] {
+    background-color: #060A1B !important;
+    border: 1px dashed rgba(99, 102, 241, 0.45) !important;
+    border-radius: 14px !important;
+}
+
+div[data-testid="stMetric"] {
+    background: linear-gradient(145deg, rgba(13, 19, 44, 0.92), rgba(7, 11, 27, 0.96));
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 15px 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    animation: fadeSlideUp 0.55s ease-out both;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-4px);
+    border-color: #38BDF8;
+    box-shadow: 0 14px 34px rgba(56, 189, 248, 0.22);
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: linear-gradient(165deg, rgba(13, 19, 44, 0.9), rgba(7, 11, 27, 0.95));
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(99, 102, 241, 0.26) !important;
+    border-radius: 18px !important;
+    padding: 18px !important;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.52);
+    animation: fadeSlideUp 0.65s ease-out both;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    transform: translateY(-3px);
+    border-color: rgba(56, 189, 248, 0.6) !important;
 }
 
 .stTabs [data-baseweb="tab-list"] {
     gap: 6px;
-    background-color: #060917;
+    background-color: #050817;
     padding: 5px;
     border-radius: 12px;
-    border: 1px solid rgba(99, 102, 241, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.22);
 }
 
 .stTabs [data-baseweb="tab"] {
     border-radius: 9px;
     color: #94A3B8;
-    font-weight: 500;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
 }
 
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(135deg, #6366F1, #4F46E5) !important;
+    background: linear-gradient(135deg, #0284C7, #4F46E5) !important;
     color: #FFFFFF !important;
 }
 
 .stButton>button {
     width: 100%;
     border-radius: 12px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    background: linear-gradient(135deg, #6366F1, #4F46E5);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    background: linear-gradient(135deg, #0284C7, #4F46E5);
     color: #FFFFFF;
-    border: 1px solid rgba(165, 180, 252, 0.3);
-    padding: 12px 18px;
-    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.45);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 13px 18px;
+    box-shadow: 0 8px 26px rgba(56, 189, 248, 0.35);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .stButton>button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(99, 102, 241, 0.65);
+    box-shadow: 0 12px 32px rgba(56, 189, 248, 0.6);
 }
 </style>
 """
