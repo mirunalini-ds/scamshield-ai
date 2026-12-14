@@ -2,20 +2,14 @@ CSS_STYLE = """
 <style>
 @import url('https://googleapis.com');
 
-@keyframes auroraShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
 @keyframes fadeSlideUp {
-    0% { opacity: 0; transform: translateY(14px); }
+    0% { opacity: 0; transform: translateY(12px); }
     100% { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pulseOrb {
-    0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.8); }
-    70% { box-shadow: 0 0 0 9px rgba(99, 102, 241, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.85); }
+    70% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
     100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
 }
 
@@ -23,8 +17,13 @@ html, body, [class*="css"] {
     font-family: 'Inter', sans-serif;
 }
 
+.block-container {
+    padding-top: 1.4rem !important;
+    padding-bottom: 1.5rem !important;
+}
+
 .stApp {
-    background: radial-gradient(circle at 75% 15%, #161E46 0%, #070A19 48%, #040610 100%);
+    background: radial-gradient(circle at 75% 12%, #161E46 0%, #070A19 48%, #040610 100%);
     color: #F8FAFC;
 }
 
@@ -33,7 +32,6 @@ section[data-testid="stSidebar"] {
     border-right: 1px solid rgba(99, 102, 241, 0.16);
 }
 
-/* Fix clashing brown text areas & uploaders */
 textarea, input, div[data-baseweb="select"] > div {
     background-color: #070B1A !important;
     border: 1px solid rgba(99, 102, 241, 0.28) !important;
@@ -47,12 +45,11 @@ section[data-testid="stFileUploaderDropzone"] {
     border-radius: 14px !important;
 }
 
-/* NeuroBank Bento Metric Cards */
 div[data-testid="stMetric"] {
     background: linear-gradient(145deg, #101631, #0A0E22);
     border: 1px solid rgba(99, 102, 241, 0.24);
     border-radius: 18px;
-    padding: 18px 20px;
+    padding: 16px 20px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     animation: fadeSlideUp 0.5s ease-out both;
     transition: transform 0.25s ease, border-color 0.25s ease;
@@ -63,7 +60,6 @@ div[data-testid="stMetric"]:hover {
     border-color: rgba(129, 140, 248, 0.65);
 }
 
-/* NeuroBank Bento Containers */
 div[data-testid="stVerticalBlockBorderWrapper"] {
     background: linear-gradient(165deg, rgba(16, 22, 48, 0.92), rgba(9, 13, 29, 0.96));
     border: 1px solid rgba(99, 102, 241, 0.22) !important;
@@ -85,12 +81,13 @@ div[data-testid="stVerticalBlockBorderWrapper"]:hover {
     gap: 10px;
     background: rgba(79, 70, 229, 0.16);
     border: 1px solid rgba(129, 140, 248, 0.35);
-    padding: 6px 14px;
+    padding: 5px 14px;
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
+    letter-spacing: 0.06em;
     color: #C7D2FE;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 
 .neuro-dot {
@@ -124,6 +121,7 @@ div[data-testid="stVerticalBlockBorderWrapper"]:hover {
     width: 100%;
     border-radius: 12px;
     font-weight: 600;
+    letter-spacing: 0.02em;
     background: linear-gradient(135deg, #6366F1, #4F46E5);
     color: #FFFFFF;
     border: 1px solid rgba(165, 180, 252, 0.3);
@@ -140,46 +138,46 @@ div[data-testid="stVerticalBlockBorderWrapper"]:hover {
 """
 
 PRESET_TEXTS = {
-    "🚨 1. Fake 'Digital Arrest' Police Extortion": (
+    "01 // Digital Arrest Police Extortion": (
         "URGENT NOTICE: From Mumbai Cyber Crime Branch. An illegal parcel containing 5 fake passports and "
         "MDMA drugs booked under your Aadhaar number has been intercepted at customs. An arrest warrant is active. "
         "Stay on Skype video call immediately and do NOT inform family members or your bank accounts will be frozen."
     ),
-    "💸 2. UPI Cashback / QR Collect PIN Trap": (
+    "02 // UPI Cashback & QR Collect Trap": (
         "Congratulations! Your electricity bill cashback of ₹4,850 is approved. Click the link or scan the attached "
         "QR code and enter your 4/6-digit UPI PIN within 10 minutes to credit the amount directly to your bank account."
     ),
-    "💼 3. Part-Time YouTube Like / Prepaid Task Scam": (
+    "03 // Prepaid Task & Telegram Commission Fraud": (
         "HR Manager: Earn ₹3,000 to ₹8,000 daily working from home! Simply like 3 YouTube videos and send screenshots "
         "on Telegram. Initial ₹150 bonus credited immediately. Deposit ₹2,000 in our VIP merchant task group to unlock ₹3,200 payout."
     ),
-    "📦 4. Fake FedEx / Narcotics Parcel Scam": (
+    "04 // Customs & Narcotics Parcel Coercion": (
         "FedEx Express Alert: Your international package to Taiwan (AWB #8849201) is held by Narcotics Control Bureau "
         "due to prohibited items. Press 1 immediately to speak with a verification officer or face legal prosecution."
     ),
-    "🏦 5. Fake Bank PAN/KYC Account Freeze Phishing": (
+    "05 // Bank PAN & KYC Account Suspension": (
         "DEAR CUSTOMER, YOUR SBI YONO ACCOUNT WILL BE SUSPENDED TODAY DUE TO INCOMPLETE PAN KYC. "
         "UPDATE IMMEDIATELY AT http://sbi-kyc-update-verify.in TO AVOID PERMANENT ACCOUNT BLOCK."
     ),
-    "📲 6. Malicious APK Wedding Invite Spyware": (
+    "06 // Malicious APK Payload Distribution": (
         "Welcome! You are cordially invited to our family wedding ceremony. Download and install the digital invitation "
         "card app (Wedding_Invite_2026.apk) to view venue location and RSVP details."
     ),
-    "🎙️ 7. AI Voice-Clone Family Emergency Scam": (
+    "07 // Synthetic Voice Family Emergency": (
         "Transcript of frantic call: 'Mom/Dad, please don't tell anyone—I got into a minor accident and the police "
         "are holding my phone. Transfer ₹35,000 to this officer's UPI ID right now so they let me go before it goes on record!'"
     ),
-    "⚡ 8. Fake Electricity Bill Disconnection Threat": (
+    "08 // Utility Disconnection & Remote Access": (
         "Dear Consumer, Your electricity power supply will be disconnected tonight at 9:30 PM because your previous month "
         "bill was not updated. Immediately call our Electricity Officer at 98301-XXXXX and install QuickSupport app."
     ),
-    "🎓 9. Fake MNC Job Offer / Security Deposit Scam": (
+    "09 // Corporate Recruitment Deposit Scam": (
         "Congratulations! Your resume is shortlisted for Data Analyst at Infosys/TCS (CTC 9.5 LPA). Pay a refundable "
         "laptop & onboarding security deposit of ₹4,500 via UPI within 2 hours to release your official offer letter."
     ),
-    "✅ 10. Legitimate Bank Alert (Control Benchmark)": (
+    "10 // Verified Bank Debit Alert (Control)": (
         "Dear Customer, Rs. 1,250.00 has been debited from A/c XX4821 on 12-12-26 via UPI Ref 634910284. "
         "If not done by you, call 1800-258-6161 immediately to block your card. Never share OTP/PIN with anyone."
     ),
-    "Custom Input": "",
+    "00 // Custom Evidence Input": "",
 }
