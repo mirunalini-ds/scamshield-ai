@@ -155,7 +155,7 @@ if scan_btn:
                             st.caption(f"IoC: {ioc}")
 
                    with b2:
-                    with st.container(border=True):
+                   with st.container(border=True):
                         st.markdown("#### ⚡ 3-Stage Action Playbook")
                         st.caption("1. Next 60 Seconds")
                         for step in result.get("solution_immediate", []):
