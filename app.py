@@ -145,8 +145,8 @@ if scan_btn:
 
                 st.markdown("### 🛡️ Real-World Defense & Recovery Bento")
                 b1, b2, b3 = st.columns(3, gap="medium")
-
-                               st.markdown("### 🛡️ Real-World Defense & Recovery Bento")
+                
+                st.markdown("### 🛡️ Real-World Defense & Recovery Bento")
                 b1, b2, b3 = st.columns(3, gap="medium")
 
                 with b1:
