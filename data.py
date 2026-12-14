@@ -18,6 +18,11 @@ CSS_STYLE = """
     100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
 }
 
+@keyframes radarSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
 html, body, [class*="css"] {
     font-family: 'Space Grotesk', sans-serif;
 }
@@ -86,6 +91,35 @@ section[data-testid="stSidebar"] {
     animation: pulseBeacon 1.8s infinite;
 }
 
+.radar-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px;
+    text-align: center;
+}
+
+.radar-ring {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.15);
+    margin-bottom: 16px;
+}
+
+.radar-sweep {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: conic-gradient(from 0deg, rgba(56, 189, 248, 0.45), transparent 45%);
+    border-radius: 50%;
+    animation: radarSpin 3.2s linear infinite;
+}
+
 textarea, input, div[data-baseweb="select"] > div {
     background-color: #060A1B !important;
     border: 1px solid rgba(56, 189, 248, 0.28) !important;
@@ -108,13 +142,12 @@ div[data-testid="stMetric"] {
     padding: 15px 18px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     animation: fadeSlideUp 0.55s ease-out both;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 div[data-testid="stMetric"]:hover {
     transform: translateY(-4px);
     border-color: #38BDF8;
-    box-shadow: 0 14px 34px rgba(56, 189, 248, 0.22);
 }
 
 div[data-testid="stVerticalBlockBorderWrapper"] {
@@ -176,6 +209,7 @@ div[data-testid="stVerticalBlockBorderWrapper"]:hover {
 """
 
 PRESET_TEXTS = {
+    "00 // Custom Evidence Input": "",
     "01 // Digital Arrest Police Extortion": (
         "URGENT NOTICE: From Mumbai Cyber Crime Branch. An illegal parcel containing 5 fake passports and "
         "MDMA drugs booked under your Aadhaar number has been intercepted at customs. An arrest warrant is active. "
@@ -217,5 +251,4 @@ PRESET_TEXTS = {
         "Dear Customer, Rs. 1,250.00 has been debited from A/c XX4821 on 12-12-26 via UPI Ref 634910284. "
         "If not done by you, call 1800-258-6161 immediately to block your card. Never share OTP/PIN with anyone."
     ),
-    "00 // Custom Evidence Input": "",
 }
