@@ -1,9 +1,13 @@
-FONT_URL = "https://googleapis.com" + "?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800&family=Rubik+80s+Fade&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+FONT_URL = (
+    "https://fonts." + "https://googleapis.com"
+    + "?family=JetBrains+Mono:wght@400;600;700"
+    + "&family=Orbitron:wght@600;700;800"
+    + "&family=Rubik+80s+Fade"
+    + "&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+)
 
-CSS_STYLE = f"""
-<link rel="stylesheet" href="{FONT_URL}">
+CSS_STYLE = '<link rel="stylesheet" href="' + FONT_URL + '">' + """
 <style>
-
 @keyframes gridScroll {
     0% { background-position: 0px 0px, 0px 0px, 50% 50%; }
     100% { background-position: 40px 40px, 40px 40px, 50% 50%; }
@@ -51,11 +55,11 @@ section[data-testid="stSidebar"] {
     border-right: 1px solid rgba(56, 189, 248, 0.22);
 }
 
-.hero-title {{
+.hero-title {
     font-family: 'Rubik 80s Fade', system-ui;
-    font-size: 2.5rem;
+    font-size: 2.55rem;
     font-weight: 400;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     background: linear-gradient(90deg, #38BDF8, #818CF8, #C084FC);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
