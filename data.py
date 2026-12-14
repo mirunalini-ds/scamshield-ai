@@ -30,6 +30,8 @@ font-family: 'Space Grotesk', sans-serif;
 .block-container {
 padding-top: 1.3rem !important;
 padding-bottom: 1.5rem !important;
+padding-left: 1.5rem !important;
+padding-right: 1.5rem !important;
 }
 .stApp {
 background-color: #030612;
