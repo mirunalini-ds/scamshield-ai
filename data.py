@@ -28,10 +28,13 @@ html, body, [class*="css"] {
 font-family: 'Space Grotesk', sans-serif;
 }
 .block-container {
-padding-top: 1.3rem !important;
+padding-top: 3.6rem !important;
 padding-bottom: 1.5rem !important;
 padding-left: 1.5rem !important;
 padding-right: 1.5rem !important;
+}
+header[data-testid="stHeader"] {
+background: transparent !important;
 }
 .stApp {
 background-color: #030612;
