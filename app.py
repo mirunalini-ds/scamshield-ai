@@ -146,7 +146,7 @@ if scan_btn:
                 st.markdown("### 🛡️ Real-World Defense & Recovery Bento")
                 b1, b2, b3 = st.columns(3, gap="medium")
 
-              with b1:
+               with b1:
                  with st.container(border=True):
                      st.markdown("#### 🚩 Red Flags & IoCs")
                      for flag in red_flags:
@@ -154,7 +154,7 @@ if scan_btn:
                      for ioc in result.get("indicators_of_compromise", []):
                          st.caption(f"IoC: {ioc}")
 
-             with b2:
+                 with b2:
                    with st.container(border=True):
                         st.markdown("#### ⚡ 3-Stage Action Playbook")
                         st.caption("1. Next 60 Seconds")
