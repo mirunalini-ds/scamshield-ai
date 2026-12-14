@@ -1,5 +1,5 @@
 FONT_URL = (
-    "https://fonts." + "https://googleapis.com"
+    "https://" + "fonts." + "googleapis" + ".com/css2"
     + "?family=JetBrains+Mono:wght@400;600;700"
     + "&family=Orbitron:wght@600;700;800"
     + "&family=Rubik+80s+Fade"
