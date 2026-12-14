@@ -152,3 +152,47 @@ with right_col:
                 marker={"color": ["#6366F1", "#818CF8", "#F59E0B", "#EF4444"]},
             ))
             fig_f.update_layout(height=255, margin=dict(l=15, r=15, t=20, b=15), paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#F8FAFC"))
+            st.plotly_chart(fig_f, use_container_width=True)
+with left_col:
+    with st.container(border=True):
+        st.markdown("#### ✨ AI Forensic Co-Pilot")
+        if "CRITICAL" in verdict.upper():
+            st.error(f"**{verdict}** — {result.get('scam_type', '')}")
+        elif "SAFE" in verdict.upper():
+            st.success(f"**{verdict}** — {result.get('scam_type', '')}")
+        else:
+            st.info(f"**{verdict}** — {result.get('scam_type', '')}")
+        st.write(result.get("forensic_summary", ""))
+        st.caption(f"Protocol Check: {result.get('reality_check', '')}")
+
+st.markdown("### 🛡️ Real-World Defense & Recovery Bento")
+b1, b2, b3 = st.columns(3, gap="medium")
+
+with b1:
+    with st.container(border=True):
+        st.markdown("#### 🚩 Red Flags & IoCs")
+        for flag in red_flags:
+            st.write(f"• {flag}")
+        for ioc in result.get("indicators_of_compromise", []):
+            st.caption(f"IoC: {ioc}")
+
+with b2:
+    with st.container(border=True):
+        st.markdown("#### ⚡ 3-Stage Action Playbook")
+        st.caption("1. Next 60 Seconds")
+        for step in result.get("solution_immediate", []):
+            st.write(f"• {step}")
+        st.caption("2. Safe Verification")
+        for step in result.get("solution_verification", []):
+            st.write(f"• {step}")
+        st.caption("3. Freeze & Report (1930)")
+        for step in result.get("solution_recovery", []):
+            st.write(f"• {step}")
+
+with b3:
+    with st.container(border=True):
+        st.markdown("#### 👨‍👩‍👧 Protection & Honeypot")
+        st.caption(f"WhatsApp Alert ({target_lang})")
+        st.success(result.get("family_alert_card", ""))
+        st.caption("Safe Stalling Reply")
+        st.info(result.get("honeypot_reply", ""))
