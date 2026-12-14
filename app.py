@@ -146,16 +146,19 @@ if scan_btn:
                 st.markdown("### 🛡️ Real-World Defense & Recovery Bento")
                 b1, b2, b3 = st.columns(3, gap="medium")
 
-               with b1:
-                 with st.container(border=True):
-                     st.markdown("#### 🚩 Red Flags & IoCs")
-                     for flag in red_flags:
-                         st.write(f"• {flag}")
-                     for ioc in result.get("indicators_of_compromise", []):
-                         st.caption(f"IoC: {ioc}")
+                               st.markdown("### 🛡️ Real-World Defense & Recovery Bento")
+                b1, b2, b3 = st.columns(3, gap="medium")
 
-                 with b2:
-                   with st.container(border=True):
+                with b1:
+                    with st.container(border=True):
+                        st.markdown("#### 🚩 Red Flags & IoCs")
+                        for flag in red_flags:
+                            st.write(f"• {flag}")
+                        for ioc in result.get("indicators_of_compromise", []):
+                            st.caption(f"IoC: {ioc}")
+
+                with b2:
+                    with st.container(border=True):
                         st.markdown("#### ⚡ 3-Stage Action Playbook")
                         st.caption("1. Next 60 Seconds")
                         for step in result.get("solution_immediate", []):
@@ -167,7 +170,7 @@ if scan_btn:
                         for step in result.get("solution_recovery", []):
                             st.write(f"• {step}")
 
-                  with b3:
+                with b3:
                     with st.container(border=True):
                         st.markdown("#### 👨‍👩‍👧 Protection & Honeypot")
                         st.caption(f"WhatsApp Alert ({target_lang})")
@@ -176,4 +179,6 @@ if scan_btn:
                         st.info(result.get("honeypot_reply", ""))
 
             except Exception as e:
+                st.error(f"Forensic scan error: {e}")
+
                 st.error(f"Forensic scan error: {e}")
