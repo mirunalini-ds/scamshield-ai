@@ -96,11 +96,24 @@ else:
                 if uploaded_img is not None:
                     contents.append(Image.open(uploaded_img))
 
-                response = client.models.generate_content(
-                    model="gemini-3.5-flash-lite",
-                    contents=contents,
-                    config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
-                )
+                                response = None
+                last_err = None
+                for model_id in ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"]:
+                    try:
+                        response = client.models.generate_content(
+                            model=model_id,
+                            contents=contents,
+                            config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2),
+                        )
+                        if response and response.text:
+                            break
+                    except Exception as model_err:
+                        last_err = model_err
+                        continue
+
+                if response is None or not response.text:
+                    raise RuntimeError(f"All neural endpoints busy: {last_err}")
+
                 result = json.loads(response.text)
 
                 verdict = result.get("verdict", "SUSPICIOUS")
