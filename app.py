@@ -168,16 +168,39 @@ else:
 
                 with b2:
                     with st.container(border=True):
-                        st.markdown("#### 3-STAGE ACTION PLAYBOOK")
-                        st.caption("01 // NEXT 60 SECONDS")
+                        st.markdown("#### REAL-TIME ACTION PLAYBOOK")
+                        st.caption("01 // IMMEDIATE CONTAINMENT (0–60 SEC)")
                         for step in result.get("solution_immediate", []):
                             st.write(f"• {step}")
-                        st.caption("02 // SAFE VERIFICATION")
+                        st.caption("02 // OFFICIAL VERIFICATION")
                         for step in result.get("solution_verification", []):
                             st.write(f"• {step}")
-                        st.caption("03 // FREEZE & REPORT (1930)")
+                        st.caption("03 // GOLDEN-HOUR FREEZE & RECOVERY")
                         for step in result.get("solution_recovery", []):
                             st.write(f"• {step}")
+                        st.divider()
+                        st.markdown(
+                            "**LIVE EMERGENCY PORTALS:**  \n"
+                            "• **Helpline:** Dial **1930** (24/7 Fund Freeze)  \n"
+                            "• **Cyber Crime Portal:** [cybercrime.gov.in](https://cybercrime.gov.in)  \n"
+                            "• **Report Scam Number/SMS:** [Sanchar Saathi Chakshu](https://sancharsaathi.gov.in)  \n"
+                            "• **UPI Dispute:** [NPCI UPI Portal](https://npci.org.in)"
+                        )
+                        report_txt = (
+                            f"SCAMSHIELD AI // INCIDENT EVIDENCE DOSSIER\n"
+                            f"VERDICT: {verdict} ({risk_score}/100)\n"
+                            f"VECTOR: {result.get('scam_type', '')}\n\n"
+                            f"SUMMARY:\n{result.get('forensic_summary', '')}\n\n"
+                            f"EVIDENCE PAYLOAD:\n{suspect_text}\n\n"
+                            f"INDICATORS OF COMPROMISE:\n" + "\n".join(f"- {i}" for i in result.get("indicators_of_compromise", []))
+                        )
+                        st.download_button(
+                            "DOWNLOAD POLICE / BANK EVIDENCE DOSSIER",
+                            data=report_txt,
+                            file_name="ScamShield_Incident_Dossier.txt",
+                            mime="text/plain",
+                        )
+
 
                 with b3:
                     with st.container(border=True):
