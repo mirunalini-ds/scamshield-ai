@@ -154,6 +154,26 @@ if scan_btn:
                         for ioc in result.get("indicators_of_compromise", []):
                             st.caption(f"IoC: {ioc}")
 
-                with b2:
+                   with b2:
                     with st.container(border=True):
                         st.markdown("#### ⚡ 3-Stage Action Playbook")
+                        st.caption("1. Next 60 Seconds")
+                        for step in result.get("solution_immediate", []):
+                            st.write(f"• {step}")
+                        st.caption("2. Safe Verification")
+                        for step in result.get("solution_verification", []):
+                            st.write(f"• {step}")
+                        st.caption("3. Freeze & Report (1930)")
+                        for step in result.get("solution_recovery", []):
+                            st.write(f"• {step}")
+
+                  with b3:
+                    with st.container(border=True):
+                        st.markdown("#### 👨‍👩‍👧 Protection & Honeypot")
+                        st.caption(f"WhatsApp Alert ({target_lang})")
+                        st.success(result.get("family_alert_card", ""))
+                        st.caption("Safe Stalling Reply")
+                        st.info(result.get("honeypot_reply", ""))
+
+            except Exception as e:
+                st.error(f"Forensic scan error: {e}")
