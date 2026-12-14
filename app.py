@@ -187,4 +187,4 @@ else:
             except Exception as e:
                 st.error(f"Forensic scan error: {e}")
 
-                        st.write(result.get("forensic_summary", ""))
+                       
