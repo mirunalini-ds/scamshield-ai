@@ -76,17 +76,20 @@ else:
             try:
                 client = genai.Client(api_key=api_key)
                 prompt = (
-                    "You are an elite cyber-forensics and fraud incident-response AI analyst. Analyze the text/image for fraud, phishing, malware, or social engineering. "
+                    f"You are an elite cyber-forensics and fraud incident-response AI analyst. Analyze the text/image for fraud, phishing, malware, or social engineering. "
+                    f"CRITICAL LANGUAGE RULE: Write EVERY SINGLE VALUE in the JSON response (scam_type, forensic_summary, indicators_of_compromise, red_flags, reality_check, solution_immediate, solution_verification, solution_recovery, honeypot_reply, and family_alert_card) completely in {target_lang}, except keep the JSON keys and 'verdict' ('CRITICAL THREAT'|'SUSPICIOUS'|'SAFE') in English. "
                     "Weigh dangerous action requests (OTP, UPI PIN, APK install, screen sharing, secrecy, urgent money transfer) higher than urgent tone in legitimate bank alerts. "
+                    "REAL-WORLD SOLUTION RULE: Provide concrete, step-by-step real-world incident response tailored specifically to this exact scam vector—not generic tips. Include exact immediate containment (e.g., revoking UPI autopay/collect mandates, disabling international/online transactions in netbanking, putting phone on Airplane Mode & uninstalling suspicious .apk if malware), official verification channels, and exact recovery steps (calling 1930 within the golden hour to freeze beneficiary accounts, logging onto cybercrime.gov.in with UTR/transaction ID, reporting the scammer number on Sanchar Saathi Chakshu portal, and filing a bank chargeback/dispute). "
                     "Return ONLY valid JSON with keys: verdict ('CRITICAL THREAT'|'SUSPICIOUS'|'SAFE'), risk_score (0-100), confidence_score (0-100), scam_type, forensic_summary (3 sentences), "
                     "indicators_of_compromise (list of 3 strings), red_flags (list of 4 strings), reality_check (2 sentences), "
-                    "solution_immediate (list of 2 next-60-second actions), solution_verification (list of 2 verification steps), "
-                    "solution_recovery (list of 2 freeze/reporting steps mentioning Helpline 1930 & cybercrime.gov.in), "
+                    "solution_immediate (list of 3 concrete next-60-second containment steps), solution_verification (list of 2 exact official verification steps), "
+                    "solution_recovery (list of 3 step-by-step freeze, 1930/cybercrime.gov.in, Sanchar Saathi Chakshu, and bank chargeback actions), "
                     "psychology_scores (dict: Urgency, Fear_Intimidation, Authority_Impersonation, Greed_Reward_Bait, Secrecy_Isolation 0-100), "
                     "risk_dimensions (dict: Financial_Loss_Risk, Identity_Data_Theft, Psychological_Coercion, Technical_Deception 0-100), "
                     "kill_chain_stages (dict: Stage_1_Hook_Lure, Stage_2_Panic_Isolation, Stage_3_Credential_App_Trap, Stage_4_Direct_Fund_Drain 0-100), "
-                    f"honeypot_reply (safe stalling reply), family_alert_card (clear warning message in {target_lang} without emojis for WhatsApp)."
+                    f"honeypot_reply (safe stalling reply in {target_lang}), family_alert_card (clear warning message in {target_lang} without emojis for WhatsApp)."
                 )
+
                 contents = [prompt]
                 if suspect_text.strip():
                     contents.append(f"SUSPICIOUS TEXT:\n{suspect_text}")
