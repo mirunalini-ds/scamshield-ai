@@ -47,13 +47,12 @@ backdrop-filter: blur(16px);
 border-right: 1px solid rgba(56, 189, 248, 0.22);
 }
 .hero-title {
-font-family: 'Rubik 80s Fade', system-ui;
-font-size: 2.55rem;
+font-family: 'Rubik 80s Fade', system-ui !important;
+font-size: 2.6rem;
 font-weight: 400;
 letter-spacing: 0.04em;
-background: linear-gradient(90deg, #38BDF8, #818CF8, #C084FC);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
+color: #E0F2FE;
+text-shadow: 0 0 24px rgba(56, 189, 248, 0.55);
 margin: 4px 0 6px 0;
 animation: fadeSlideUp 0.5s ease-out both;
 }
