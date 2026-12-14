@@ -150,3 +150,41 @@ else:
                         else:
                             st.info(f"**{verdict}** — {result.get('scam_type', '')}")
                         st.write(result.get("forensic_summary", ""))
+                        st.caption(f"PROTOCOL CHECK: {result.get('reality_check', '')}")
+
+                st.markdown("#### 04 // DEFENSE & INCIDENT RECOVERY MATRIX")
+                b1, b2, b3 = st.columns(3, gap="medium")
+
+                with b1:
+                    with st.container(border=True):
+                        st.markdown("#### RED FLAGS & IOCS")
+                        for flag in red_flags:
+                            st.write(f"• {flag}")
+                        for ioc in result.get("indicators_of_compromise", []):
+                            st.caption(f"IoC: {ioc}")
+
+                with b2:
+                    with st.container(border=True):
+                        st.markdown("#### 3-STAGE ACTION PLAYBOOK")
+                        st.caption("01 // NEXT 60 SECONDS")
+                        for step in result.get("solution_immediate", []):
+                            st.write(f"• {step}")
+                        st.caption("02 // SAFE VERIFICATION")
+                        for step in result.get("solution_verification", []):
+                            st.write(f"• {step}")
+                        st.caption("03 // FREEZE & REPORT (1930)")
+                        for step in result.get("solution_recovery", []):
+                            st.write(f"• {step}")
+
+                with b3:
+                    with st.container(border=True):
+                        st.markdown("#### PROTECTION & HONEYPOT")
+                        st.caption(f"FAMILY BROADCAST ({target_lang.upper()})")
+                        st.success(result.get("family_alert_card", ""))
+                        st.caption("COUNTER-ENGAGEMENT REPLY")
+                        st.info(result.get("honeypot_reply", ""))
+
+            except Exception as e:
+                st.error(f"Forensic scan error: {e}")
+
+                        st.write(result.get("forensic_summary", ""))
